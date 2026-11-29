@@ -1,32 +1,20 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme-mode="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#17191d" id="metaThemeColor">
 <title>HIPIND Deck</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%230f1115'/%3E%3Crect x='24' y='24' width='132' height='132' rx='28' stroke='%23ffffff' stroke-width='10' transform='rotate(45 90 90)' fill='none'/%3E%3Crect x='44' y='44' width='92' height='92' rx='16' fill='%23ffffff' transform='rotate(45 90 90)'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <style>
   :root { --ui-bg:#17191d; --ui-panel:#1f2228; --ui-border:#2c3038; --ui-text:#e2e4e9; --ui-muted:#8b919e; --ui-field:#15171b; --ui-field-border:#2c3038; --accent-btn:#5a7fff; --btn-secondary:#282c34; --btn-secondary-text:#e2e4e9; --slide-bg:#ffffff; --slide-accent:#4472C4; --slide-title:#1F1F1F; --slide-text:#3A3A3A; }
-  [data-theme-mode="light"] { --ui-bg:#f4f6fb; --ui-panel:#ffffff; --ui-border:#e2e6ef; --ui-text:#1a1d24; --ui-muted:#6b7385; --ui-field:#f7f9fc; --ui-field-border:#d6dbe6; --accent-btn:#4f7cff; --btn-secondary:#eef1f7; --btn-secondary-text:#1a1d24; }
-  * { margin:0; padding:0; box-sizing:border-box; font-family: system-ui, sans-serif; }
-  html, body { width:100%; max-width:100%; }
-  body { background:var(--ui-bg); color:var(--ui-text); min-height:100vh; min-height:100dvh; display:flex; justify-content:center; transition:background .3s, color .3s; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y; }
 
-  /* ==== Явные стили для светлой темы (работают без CSS-переменных) ==== */
-  body[data-theme-mode="light"] { background:#f4f6fb !important; color:#1a1d24 !important; }
-  body[data-theme-mode="light"] .panel { background:#ffffff !important; border-color:#e2e6ef !important; }
-  body[data-theme-mode="light"] .user-bubble { background:#ffffff !important; border-color:#e2e6ef !important; color:#1a1d24 !important; }
-  body[data-theme-mode="light"] .user-bubble button.ghost { color:#1a1d24 !important; border-color:#e2e6ef !important; }
-  body[data-theme-mode="light"] .user-bubble button.island { background:#f7f9fc !important; border-color:#d6dbe6 !important; color:#1a1d24 !important; }
-  body[data-theme-mode="light"] .modal { background:#ffffff !important; border-color:#e2e6ef !important; color:#1a1d24 !important; }
-  body[data-theme-mode="light"] .profile-card { background:#ffffff !important; border-color:#e2e6ef !important; color:#1a1d24 !important; }
-  body[data-theme-mode="light"] .projects-panel { background:#ffffff !important; border-color:#e2e6ef !important; color:#1a1d24 !important; }
-  body[data-theme-mode="light"] input,
-  body[data-theme-mode="light"] textarea,
-  body[data-theme-mode="light"] select { background:#f7f9fc !important; border-color:#d6dbe6 !important; color:#1a1d24 !important; }
-  body[data-theme-mode="light"] .theme-btn { background:#ffffff !important; border-color:#e2e6ef !important; color:#1a1d24 !important; }
+  * { margin:0; padding:0; box-sizing:border-box; font-family: system-ui, sans-serif; }
+  html { background-color:#17191d; }
+  html, body { width:100%; max-width:100%; min-height:100vh; min-height:100dvh; }
+  body { background-color:var(--ui-bg); color:var(--ui-text); min-height:100vh; min-height:100dvh; display:flex; justify-content:center; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y; }
 
   #landing { position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:48px 24px; overflow:hidden; background:radial-gradient(circle at 50% 30%, #2a2d33 0%, #14161a 55%, #0d0e11 100%); transition:backdrop-filter .6s ease, background .6s ease, opacity .4s ease; }
   #landing.hidden { display:none; }
@@ -36,8 +24,8 @@
   #landing.blur-warp .land-glow { filter: blur(6px); transition: filter .6s ease; }
 
   .land-squares { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
-  .land-sq { position:absolute; display:block; background:transparent; border:1px solid rgba(255,255,255,0.1); border-radius:6px; will-change:transform; top:0; left:0; transform:translate3d(0,0,0); }
-  .land-sq.fill { background:rgba(255,255,255,0.04); }
+  .land-sq { position:absolute; display:block; background:transparent; border:1px solid rgba(255,255,255,0.10); border-radius:6px; will-change:transform; top:0; left:0; transform:translate3d(0,0,0); }
+  .land-sq.fill { background:rgba(255,255,255,0.04); border-color:rgba(255,255,255,0.14); }
   .land-glow { position:absolute; top:50%; left:50%; width:720px; height:720px; transform:translate(-50%,-55%); background:radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 65%); filter:blur(20px); }
   .land-content { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; }
   .land-title { font-size:clamp(48px,11vw,150px); font-weight:800; line-height:1; text-transform:uppercase; color:#ffffff; text-shadow:0 0 40px rgba(255,255,255,0.15); }
@@ -50,7 +38,36 @@
   .land-notice.show { opacity:1; }
   .land-footer { position:absolute; bottom:28px; color:#55585f; font-size:10px; letter-spacing:.34em; }
 
-  .user-bubble { position:fixed; top:8px; left:16px; z-index:100; display:flex; align-items:center; gap:8px; background:var(--ui-panel); border:1px solid var(--ui-border); border-radius:999px; padding:6px 12px 6px 6px; box-shadow:0 4px 12px rgba(0,0,0,0.12); font-size:13px; overflow:visible; max-width:calc(100% - 32px); }
+  /* ===== ПУЗЫРЬ ===== */
+  .user-bubble {
+    position: fixed;
+    top: 8px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 999px;
+    padding: 6px 12px 6px 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    font-size: 13px;
+    overflow: visible;
+    max-width: calc(100% - 32px);
+    transition: left .45s cubic-bezier(.2,.8,.3,1), right .45s cubic-bezier(.2,.8,.3,1), transform .45s cubic-bezier(.2,.8,.3,1);
+  }
+  /* Гость: слева */
+  .user-bubble[data-mode="guest"] {
+    left: 16px;
+    right: auto;
+    transform: translateX(0);
+  }
+  /* Авторизован: по центру */
+  .user-bubble[data-mode="user"] {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
   .user-bubble .avatar { width:32px; height:32px; border-radius:50%; background:var(--ui-field); border:1px solid var(--ui-border); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--ui-muted); overflow:hidden; flex:0 0 auto; }
   .user-bubble .avatar img { width:100%; height:100%; object-fit:cover; }
   .user-bubble .nick { font-weight:600; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -60,8 +77,6 @@
   .user-bubble button:hover { filter:brightness(1.1); }
   .user-bubble button.island { width:36px; height:36px; padding:0; border-radius:50%; background:var(--ui-field); border:1px solid var(--ui-border); font-size:16px; flex:0 0 auto; }
   .user-bubble button.island:hover { background:var(--ui-panel); filter:none; }
-
-  .theme-btn { position:fixed; top:12px; right:16px; z-index:120; width:44px; height:44px; border-radius:50%; background:var(--ui-panel); color:var(--ui-text); border:1px solid var(--ui-border); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:20px; }
 
   #appRoot { width:100%; max-width:1100px; display:grid; grid-template-columns:340px 1fr; gap:24px; padding:80px 24px 24px; opacity:0; transform:translateY(30px); transition:opacity .8s, transform .8s; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y; }
   #appRoot.hidden { display:none; }
@@ -89,9 +104,9 @@
   .empty { color:var(--ui-muted); text-align:center; padding:80px 20px; font-size:14px; }
   .status { font-size:12px; color:var(--ui-muted); margin-top:12px; }
   .status.ok { color:#3ecf8e; } .status.err { color:#ff6b6b; }
-  .panel-header { display:flex; align-items:center; gap:12px; margin-bottom:20px; padding-left:48px; }
+  .panel-header { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
 
-  .projects-panel { position:fixed; top:64px; right:16px; left:auto; transform:none; z-index:150; width:92%; max-width:420px; background:var(--ui-panel); border:1px solid var(--ui-border); border-radius:16px; padding:16px; box-shadow:0 20px 60px rgba(0,0,0,0.4); display:none; max-height:70vh; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  .projects-panel { position:fixed; top:64px; left:50%; transform:translateX(-50%); z-index:150; width:92%; max-width:420px; background:var(--ui-panel); border:1px solid var(--ui-border); border-radius:16px; padding:16px; box-shadow:0 20px 60px rgba(0,0,0,0.4); display:none; max-height:70vh; overflow-y:auto; -webkit-overflow-scrolling:touch; }
   .projects-panel.show { display:block; }
   .project-item { display:flex; justify-content:space-between; align-items:center; padding:10px; background:var(--ui-field); border:1px solid var(--ui-field-border); border-radius:10px; margin-bottom:8px; gap:8px; }
   .project-item .title { font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -165,11 +180,24 @@
   .confirm-box .inner .row button { flex:1; }
   .confirm-box .inner .row .yes { background:#dc2626; }
   .confirm-box .inner .row .no { background:var(--btn-secondary); color:var(--btn-secondary-text); }
+
+  @media (max-width:600px){
+    .user-bubble { top:8px; left:8px; gap:6px; padding:5px 10px 5px 5px; font-size:12px; }
+    .user-bubble[data-mode="guest"] { left: 8px; }
+    .user-bubble[data-mode="user"] { left: 50%; }
+    .user-bubble .avatar { width:28px; height:28px; }
+    .user-bubble .nick { max-width:80px; }
+    .user-bubble button { padding:7px 10px; font-size:12px; min-height:28px; }
+    .user-bubble button.island { width:32px; height:32px; font-size:14px; }
+    #appRoot { padding-top:72px; }
+    .projects-panel { top:56px; }
+    #backToLandingBtn { top:56px !important; left:8px !important; }
+  }
 </style>
 </head>
-<body data-theme-mode="dark">
+<body>
 
-<div class="user-bubble" id="userBubble">
+<div class="user-bubble" id="userBubble" data-mode="guest">
   <div id="bubbleGuest" style="display:flex; gap:8px;">
     <button id="loginBtn" type="button">Войти</button>
     <button id="registerBtn" type="button" class="ghost">Регистрация</button>
@@ -199,7 +227,6 @@
 </main>
 
 <div id="appRoot" class="hidden">
-  <button class="theme-btn" id="themeBtn" type="button"><span id="themeIcon">🌙</span></button>
   <div class="projects-panel" id="projectsPanel">
     <h3 style="margin-bottom:12px;">Мои проекты</h3>
     <div id="projectsList"></div>
@@ -342,7 +369,6 @@ let sb = null;
 try { if (window.supabase && window.supabase.createClient) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch(e){ console.warn(e); }
 if (!sb) alert('Не удалось загрузить Supabase. Проверьте интернет и обновите страницу.');
 
-/* ============ Сохранение пароля ============ */
 const SAVED_CRED_KEY = 'hipind_saved_cred_v1';
 const savedCred = {
   load(){ try { const raw=localStorage.getItem(SAVED_CRED_KEY); if(!raw)return null; const o=JSON.parse(raw); return (o&&o.email&&o.pass)?o:null; } catch(e){ return null; } },
@@ -361,9 +387,7 @@ const storage = {
     if(!data.user) throw new Error('Регистрация не завершена. Проверьте почту.');
     if(!data.session){
       const { data: signInData, error: signInErr } = await sb.auth.signInWithPassword({ email, password });
-      if(signInErr || !signInData.session){
-        throw new Error('Аккаунт создан, но вход не выполнен. Подтвердите email или войдите вручную.');
-      }
+      if(signInErr || !signInData.session) throw new Error('Аккаунт создан, но вход не выполнен. Подтвердите email или войдите вручную.');
     }
     const { error: pErr } = await sb.from('profiles').insert({ id:data.user.id, display_name:nick, avatar:'' });
     if(pErr) throw new Error('Не удалось создать профиль: '+pErr.message);
@@ -392,13 +416,12 @@ const storage = {
     if(!data||!data.length) throw new Error('Профиль не обновлён (RLS UPDATE).');
     return data[0];
   },
-  async deleteAccount(id, opts={}){
+  async deleteAccount(id){
     if(!sb) throw new Error('Supabase не инициализирован.');
     if(!id) throw new Error('Нет ID пользователя.');
-    const log = (m,...a)=>{ if(opts.debug) console.log('[delete]',m,...a); };
     const report = { projects:false, profileWiped:false, profileDeleted:false, rpc:false, signOut:false };
     const r1 = await sb.from('projects').delete().eq('user_id', id);
-    if(r1.error) log('projects error:', r1.error.message); else report.projects = true;
+    if(!r1.error) report.projects = true;
     const wiped = await sb.from('profiles').update({ display_name:'__deleted__'+id.slice(0,8), avatar:'' }).eq('id',id).select('id');
     if(!wiped.error && wiped.data && wiped.data.length) report.profileWiped = true;
     const del = await sb.from('profiles').delete().eq('id',id).select('id');
@@ -431,28 +454,13 @@ const state = { topic:'', contentStyle:'business', theme:'office', slides:[] };
 const $ = id => document.getElementById(id);
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
-/* ============ Тема UI ============ */
-function applyThemeMode(mode){
-  document.documentElement.setAttribute('data-theme-mode', mode);
-  document.body.setAttribute('data-theme-mode', mode);
-  $('themeIcon').textContent = mode==='light'?'☀️':'🌙';
-  try{ localStorage.setItem('hipind_theme',mode); }catch(e){}
-  document.title = 'HIPIND Deck — ' + mode;
-}
-$('themeBtn').addEventListener('click', function(){
-  const cur = document.documentElement.getAttribute('data-theme-mode')==='light'?'light':'dark';
-  applyThemeMode(cur==='light'?'dark':'light');
-});
-try{ applyThemeMode(localStorage.getItem('hipind_theme')||'dark'); }catch(e){ applyThemeMode('dark'); }
-
-/* ============ Кубики с физикой отскока ============ */
+/* ============ Кубики ============ */
 let landSquaresList = [];
 let squaresAnimId = null;
 
 function spawnSquares(){
   const c=$('landSquares'); if(!c) return;
-  c.innerHTML='';
-  landSquaresList=[];
+  c.innerHTML=''; landSquaresList=[];
   const rnd=(a,b)=>Math.random()*(b-a)+a;
   const vw = window.innerWidth || 1200;
   const vh = window.innerHeight || 800;
@@ -461,76 +469,66 @@ function spawnSquares(){
     const s = rnd(8,64);
     const sq = document.createElement('span');
     sq.className = 'land-sq';
-    if(Math.random()<0.3) sq.classList.add('fill');
-    sq.style.width = s+'px';
-    sq.style.height = s+'px';
-    const maxX = Math.max(0, vw - s);
-    const maxY = Math.max(0, vh - s);
-    const obj = {
-      el: sq, s,
-      x: rnd(0, maxX), y: rnd(0, maxY),
-      vx: rnd(10, 30) * (Math.random()<0.5?-1:1),
-      vy: rnd(10, 30) * (Math.random()<0.5?-1:1),
-      rot: 0, vr: rnd(-15, 15)
-    };
-    sq.style.opacity = rnd(0.15,0.55).toFixed(2);
-    c.appendChild(sq);
-    landSquaresList.push(obj);
+    if(Math.random()<0.25) sq.classList.add('fill');
+    sq.style.width = s+'px'; sq.style.height = s+'px';
+    const maxX = Math.max(0, vw - s); const maxY = Math.max(0, vh - s);
+    const obj = { el: sq, s, x: rnd(0, maxX), y: rnd(0, maxY), vx: rnd(10, 30)*(Math.random()<0.5?-1:1), vy: rnd(10, 30)*(Math.random()<0.5?-1:1), rot: 0, vr: rnd(-15, 15) };
+    sq.style.opacity = rnd(0.10, 0.45).toFixed(2);
+    c.appendChild(sq); landSquaresList.push(obj);
   }
 }
-
 let lastSqTime = 0;
 function squaresStep(ts){
   if(!lastSqTime) lastSqTime = ts;
-  let dt = (ts - lastSqTime) / 1000;
-  if(dt > 0.1) dt = 0.1;
+  let dt = (ts - lastSqTime) / 1000; if(dt > 0.1) dt = 0.1;
   lastSqTime = ts;
-
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-
+  const vw = window.innerWidth; const vh = window.innerHeight;
   for(const o of landSquaresList){
-    const maxX = Math.max(0, vw - o.s);
-    const maxY = Math.max(0, vh - o.s);
-    o.x += o.vx * dt;
-    o.y += o.vy * dt;
-    if(o.x <= 0){ o.x = 0; o.vx = Math.abs(o.vx); }
-    else if(o.x >= maxX){ o.x = maxX; o.vx = -Math.abs(o.vx); }
-    if(o.y <= 0){ o.y = 0; o.vy = Math.abs(o.vy); }
-    else if(o.y >= maxY){ o.y = maxY; o.vy = -Math.abs(o.vy); }
+    const maxX = Math.max(0, vw - o.s); const maxY = Math.max(0, vh - o.s);
+    o.x += o.vx * dt; o.y += o.vy * dt;
+    if(o.x <= 0){ o.x = 0; o.vx = Math.abs(o.vx); } else if(o.x >= maxX){ o.x = maxX; o.vx = -Math.abs(o.vx); }
+    if(o.y <= 0){ o.y = 0; o.vy = Math.abs(o.vy); } else if(o.y >= maxY){ o.y = maxY; o.vy = -Math.abs(o.vy); }
     o.rot += o.vr * dt;
     o.el.style.transform = `translate3d(${o.x.toFixed(2)}px, ${o.y.toFixed(2)}px, 0) rotate(${o.rot.toFixed(2)}deg)`;
   }
   squaresAnimId = requestAnimationFrame(squaresStep);
 }
-
 function startSquares(){ spawnSquares(); if(squaresAnimId) cancelAnimationFrame(squaresAnimId); lastSqTime=0; squaresAnimId=requestAnimationFrame(squaresStep); }
 function stopSquares(){ if(squaresAnimId){ cancelAnimationFrame(squaresAnimId); squaresAnimId=null; } }
-
 window.addEventListener('resize', () => {
   const vw = window.innerWidth, vh = window.innerHeight;
   for(const o of landSquaresList){
-    const maxX = Math.max(0, vw - o.s);
-    const maxY = Math.max(0, vh - o.s);
-    if(o.x > maxX) o.x = maxX;
-    if(o.y > maxY) o.y = maxY;
+    const maxX = Math.max(0, vw - o.s); const maxY = Math.max(0, vh - o.s);
+    if(o.x > maxX) o.x = maxX; if(o.y > maxY) o.y = maxY;
   }
 });
-
 startSquares();
 
 let noticeTimer=null;
 function showNotice(text){ const el=$('landNotice'); el.textContent=text; el.classList.add('show'); if(noticeTimer)clearTimeout(noticeTimer); noticeTimer=setTimeout(()=>el.classList.remove('show'),4000); }
 
-/* ============ Bubbles ============ */
+/* ============ Пузырёк: переключение гость/авторизован ============ */
+function setBubbleMode(mode){
+  const b = $('userBubble');
+  if(!b) return;
+  b.setAttribute('data-mode', mode);
+  if(mode === 'user'){
+    $('bubbleGuest').style.display='none';
+    $('bubbleUser').style.display='flex';
+  } else {
+    $('bubbleGuest').style.display='flex';
+    $('bubbleUser').style.display='none';
+  }
+}
 function updateBubbles(){
-  const g=$('bubbleGuest'), u=$('bubbleUser');
   if(currentUser){
-    g.style.display='none'; u.style.display='flex';
     $('userNick').textContent = currentUser.nick || '—';
     if(currentUser.avatar) $('userAvatar').innerHTML='<img src="'+currentUser.avatar+'">';
     else $('userAvatar').textContent=(currentUser.nick||'?')[0].toUpperCase();
-  } else { g.style.display='flex'; u.style.display='none'; }
+    setBubbleMode('user');
+  } else {
+    setBubbleMode('guest');
+  }
 }
 function updateProfileView(){
   if(!currentUser) return;
@@ -584,7 +582,7 @@ async function submitAuth(){
   finally { $('authSubmitBtn').disabled=false; $('authSubmitBtn').textContent=mode==='register'?'Зарегистрироваться':'Войти'; }
 }
 
-/* ============ Выход ============ */
+/* ============ Выход: сброс + лендинг ============ */
 async function doLogout(ev){
   const btn = ev && ev.currentTarget ? ev.currentTarget : null;
   const oldText = btn ? btn.textContent : '';
@@ -592,27 +590,33 @@ async function doLogout(ev){
   try {
     const confirmBox = document.getElementById('confirmDeleteBox');
     if (confirmBox) confirmBox.classList.remove('show');
-    if (deleteCooldownTimer) { clearInterval(deleteCooldownTimer); deleteCooldownTimer = null; }
+    if (typeof deleteCooldownTimer !== 'undefined' && deleteCooldownTimer) { clearInterval(deleteCooldownTimer); deleteCooldownTimer = null; }
+
     await storage.signOut();
     currentUser = null;
     savedCred.clear();
-    state.slides = []; state.topic = '';
-    renderSlides();
-    const dlBtn = document.getElementById('downloadBtn');
-    if (dlBtn) dlBtn.disabled = true;
-    closeProfile(); updateBubbles(); showLanding();
+
+    state.slides = []; state.topic = ''; renderSlides();
+    const dlBtn = document.getElementById('downloadBtn'); if (dlBtn) dlBtn.disabled = true;
+
+    closeProfile();
+    updateBubbles();        // ← пузырёк переедет влево (data-mode="guest")
+    showLanding();          // ← откроется лендинг
+
     const notice = document.getElementById('landNotice');
     if (notice) { notice.textContent = 'Вы вышли из аккаунта.'; notice.classList.add('show'); setTimeout(() => notice.classList.remove('show'), 3000); }
-  } catch (e) { alert('Ошибка выхода: ' + (e.message || e)); }
-  finally { if(btn){ btn.disabled = false; btn.textContent = oldText || 'Выйти'; } }
+  } catch (e) {
+    alert('Ошибка выхода: ' + (e.message || e));
+  } finally {
+    if(btn){ btn.disabled = false; btn.textContent = oldText || 'Выйти'; }
+  }
 }
 
 /* ============ Переходы ============ */
 function animateToApp(){
   if(!currentUser){ showAuth('login'); showNotice('Сначала войдите или зарегистрируйтесь.'); return; }
   const landing=$('landing'), app=$('appRoot');
-  landing.classList.add('blur-warp');
-  stopSquares();
+  landing.classList.add('blur-warp'); stopSquares();
   setTimeout(()=>{
     landing.classList.add('hidden'); landing.classList.remove('blur-warp');
     app.classList.remove('hidden');
@@ -677,11 +681,7 @@ const THEMES={
 };
 function getTheme(k){ return THEMES[k]||THEMES.office; }
 function decorName(d){ return ({'left-stripe':'левая полоса','top-bar':'верхняя полоса','bottom-bar':'нижняя полоса','corner-shape':'угловая фигура','double-line':'двойная линия'})[d]||d; }
-function updateThemeHint(k){
-  const th=getTheme(k);
-  $('themeHintSw').style.background='#'+th.bg; $('themeHintSw').style.borderColor='#'+th.accent;
-  $('themeHintText').textContent='Фон #'+th.bg+' · Акцент #'+th.accent+' · Стиль: '+decorName(th.decor);
-}
+function updateThemeHint(k){ const th=getTheme(k); $('themeHintSw').style.background='#'+th.bg; $('themeHintSw').style.borderColor='#'+th.accent; $('themeHintText').textContent='Фон #'+th.bg+' · Акцент #'+th.accent+' · Стиль: '+decorName(th.decor); }
 function applyThemePreview(k){ const th=getTheme(k); const r=document.documentElement; r.style.setProperty('--slide-bg','#'+th.bg); r.style.setProperty('--slide-accent','#'+th.accent); r.style.setProperty('--slide-title','#'+th.title); r.style.setProperty('--slide-text','#'+th.text); }
 
 /* ============ Wikipedia ============ */
@@ -728,19 +728,11 @@ function buildSlides(topic,count,facts,wiki){
   for(let i=0;i<middleCount;i++){
     const body=[];
     if(i<facts.length) body.push('• '+facts[i]);
-    else if(wiki&&wiki.extract){
-      const ss=wiki.extract.split(/(?<=[.!?])\s+/).filter(s=>s.length>20);
-      if(ss.length) body.push('• '+(ss[i%ss.length]||'Дополнительно.'));
-      else body.push('• Недостаточно данных.');
-    } else body.push('• Недостаточно данных.');
+    else if(wiki&&wiki.extract){ const ss=wiki.extract.split(/(?<=[.!?])\s+/).filter(s=>s.length>20); if(ss.length) body.push('• '+(ss[i%ss.length]||'Дополнительно.')); else body.push('• Недостаточно данных.'); }
+    else body.push('• Недостаточно данных.');
     slides.push({ title:'', body });
   }
-  if(limit>1){
-    let c='Основные выводы.';
-    const last=facts.length?facts[facts.length-1]:'';
-    if(last&&last.length>40) c=last;
-    slides.push({ title:'Заключение', body:['• '+c] });
-  }
+  if(limit>1){ let c='Основные выводы.'; const last=facts.length?facts[facts.length-1]:''; if(last&&last.length>40) c=last; slides.push({ title:'Заключение', body:['• '+c] }); }
   return slides.slice(0,limit);
 }
 
@@ -787,64 +779,37 @@ async function saveNick(){
   if(nick===currentUser.nick){ $('editNickRow').classList.remove('active'); return; }
   const { data: existing } = await sb.from('profiles').select('id').eq('display_name',nick).maybeSingle();
   if(existing && existing.id!==currentUser.id){ msg.className='profile-msg err'; msg.textContent='Никнейм уже занят.'; return; }
-  try{
-    await storage.updateProfile(currentUser.id,{display_name:nick});
-    currentUser.nick=nick; updateBubbles(); updateProfileView();
-    $('editNickRow').classList.remove('active');
-    msg.className='profile-msg ok'; msg.textContent='Никнейм обновлён.';
-  }catch(e){ msg.className='profile-msg err'; msg.textContent=e.message; }
+  try{ await storage.updateProfile(currentUser.id,{display_name:nick}); currentUser.nick=nick; updateBubbles(); updateProfileView(); $('editNickRow').classList.remove('active'); msg.className='profile-msg ok'; msg.textContent='Никнейм обновлён.'; }
+  catch(e){ msg.className='profile-msg err'; msg.textContent=e.message; }
 }
 async function saveAvatarFromFile(file){
   if(!file||!currentUser) return;
   const r=new FileReader();
   r.onload=async()=>{
-    try{
-      currentUser.avatar=r.result;
-      await storage.updateProfile(currentUser.id,{avatar:r.result});
-      updateBubbles(); updateProfileView();
-      $('profileMsg').className='profile-msg ok'; $('profileMsg').textContent='Аватар обновлён.';
-    }catch(err){
-      $('profileMsg').className='profile-msg err'; $('profileMsg').textContent='Не удалось сохранить аватар: '+err.message;
-    }
+    try{ currentUser.avatar=r.result; await storage.updateProfile(currentUser.id,{avatar:r.result}); updateBubbles(); updateProfileView(); $('profileMsg').className='profile-msg ok'; $('profileMsg').textContent='Аватар обновлён.'; }
+    catch(err){ $('profileMsg').className='profile-msg err'; $('profileMsg').textContent='Не удалось сохранить аватар: '+err.message; }
   };
   r.readAsDataURL(file);
 }
 
-/* ============ КУЛДАУН 10 СЕК НА «Да, удалить» ============ */
+/* ============ КУЛДАУН 10 СЕК ============ */
 const DELETE_COOLDOWN_SEC = 10;
 let deleteCooldownTimer = null;
-
-function resetDeleteCooldown(){
-  if(deleteCooldownTimer){ clearInterval(deleteCooldownTimer); deleteCooldownTimer=null; }
-  const btn=$('confirmDeleteBtn');
-  if(!btn) return;
-  btn.disabled = true;
-  btn.textContent = 'Да, удалить (10)';
-}
+function resetDeleteCooldown(){ if(deleteCooldownTimer){ clearInterval(deleteCooldownTimer); deleteCooldownTimer=null; } const btn=$('confirmDeleteBtn'); if(!btn) return; btn.disabled = true; btn.textContent = 'Да, удалить (10)'; }
 function startDeleteCooldown(){
-  resetDeleteCooldown();
-  const btn=$('confirmDeleteBtn');
-  let left = DELETE_COOLDOWN_SEC;
-  deleteCooldownTimer = setInterval(()=>{
-    left--;
-    if(left > 0){ btn.textContent = 'Да, удалить ('+left+')'; }
-    else { clearInterval(deleteCooldownTimer); deleteCooldownTimer=null; btn.disabled = false; btn.textContent = 'Да, удалить'; }
-  }, 1000);
+  resetDeleteCooldown(); const btn=$('confirmDeleteBtn'); let left = DELETE_COOLDOWN_SEC;
+  deleteCooldownTimer = setInterval(()=>{ left--; if(left > 0){ btn.textContent = 'Да, удалить ('+left+')'; } else { clearInterval(deleteCooldownTimer); deleteCooldownTimer=null; btn.disabled = false; btn.textContent = 'Да, удалить'; } }, 1000);
 }
 function isDeleteConfirmReady(){ const btn=$('confirmDeleteBtn'); return !!(btn && !btn.disabled); }
-
-/* ============ УДАЛЕНИЕ ============ */
 async function doDeleteAccount(){
   if(!currentUser){ alert('Сначала войдите в аккаунт.'); return; }
   if(!currentUser.id){ alert('Нет ID пользователя — перезайдите.'); return; }
   $('confirmDeleteBox').classList.remove('show');
   const btn=$('deleteAccountBtn'); btn.disabled=true; const old=btn.textContent; btn.textContent='…';
   try{
-    const report = await storage.deleteAccount(currentUser.id,{debug:true});
-    savedCred.clear();
-    currentUser=null; updateBubbles(); closeProfile(); showLanding();
-    state.slides=[]; state.topic=''; renderSlides();
-    $('downloadBtn').disabled=true;
+    const report = await storage.deleteAccount(currentUser.id);
+    savedCred.clear(); currentUser=null; updateBubbles(); closeProfile(); showLanding();
+    state.slides=[]; state.topic=''; renderSlides(); $('downloadBtn').disabled=true;
     let msg='Аккаунт удалён.';
     if(!report.profileDeleted && !report.profileWiped) msg='Вы вышли. Профиль в базе остался из-за RLS.';
     else if(!report.profileDeleted && report.profileWiped) msg='Профиль обнулён, вы вышли. Физическое удаление заблокировано RLS.';
@@ -861,84 +826,46 @@ document.getElementById('authCancelBtn').addEventListener('click', hideAuth);
 document.getElementById('authSubmitBtn').addEventListener('click', submitAuth);
 document.getElementById('authPass').addEventListener('keydown', e => { if(e.key==='Enter') submitAuth(); });
 document.getElementById('authModal').addEventListener('click', e => { if(e.target.id==='authModal') hideAuth(); });
-document.getElementById('passToggle').addEventListener('click', () => {
-  const p=$('authPass'), t=$('passToggle');
-  if(p.type==='password'){ p.type='text'; t.textContent='🙈'; } else { p.type='password'; t.textContent='👁'; }
-});
+document.getElementById('passToggle').addEventListener('click', () => { const p=$('authPass'), t=$('passToggle'); if(p.type==='password'){ p.type='text'; t.textContent='🙈'; } else { p.type='password'; t.textContent='👁'; } });
 
 document.getElementById('openProfileBtn').addEventListener('click', openProfile);
 document.getElementById('logoutProfileBtn').addEventListener('click', doLogout);
 document.getElementById('profileAvatar').addEventListener('click', () => $('profileAvatarInput').click());
 document.getElementById('avatarEditBtn').addEventListener('click', () => $('profileAvatarInput').click());
-document.getElementById('profileAvatarInput').addEventListener('change', e => {
-  const f=e.target.files&&e.target.files[0];
-  if(f) saveAvatarFromFile(f);
-  e.target.value='';
-});
+document.getElementById('profileAvatarInput').addEventListener('change', e => { const f=e.target.files&&e.target.files[0]; if(f) saveAvatarFromFile(f); e.target.value=''; });
 document.getElementById('editNickBtn').addEventListener('click', showEditNick);
 document.getElementById('saveNickBtn').addEventListener('click', saveNick);
 document.getElementById('cancelNickBtn').addEventListener('click', () => $('editNickRow').classList.remove('active'));
 document.getElementById('closeProfileBtn').addEventListener('click', closeProfile);
 document.getElementById('profileModal').addEventListener('click', e => { if(e.target.id==='profileModal') closeProfile(); });
 
-document.getElementById('deleteAccountBtn').addEventListener('click', (ev) => {
-  ev.preventDefault(); ev.stopPropagation();
-  if(!currentUser){ alert('Сначала войдите в аккаунт.'); return; }
-  $('confirmDeleteBox').classList.add('show');
-  startDeleteCooldown();
-});
-document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
-  $('confirmDeleteBox').classList.remove('show');
-  resetDeleteCooldown();
-});
-document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
-  if(!isDeleteConfirmReady()) return;
-  doDeleteAccount();
-});
+document.getElementById('deleteAccountBtn').addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); if(!currentUser){ alert('Сначала войдите в аккаунт.'); return; } $('confirmDeleteBox').classList.add('show'); startDeleteCooldown(); });
+document.getElementById('cancelDeleteBtn').addEventListener('click', () => { $('confirmDeleteBox').classList.remove('show'); resetDeleteCooldown(); });
+document.getElementById('confirmDeleteBtn').addEventListener('click', () => { if(!isDeleteConfirmReady()) return; doDeleteAccount(); });
 
 document.getElementById('backToLandingBtn').addEventListener('click', showLanding);
 
-document.getElementById('projectsBubble').addEventListener('click', () => {
-  const p=$('projectsPanel');
-  if(p.classList.contains('show')){ p.classList.remove('show'); return; }
-  renderProjects(); p.classList.add('show');
-});
+document.getElementById('projectsBubble').addEventListener('click', () => { const p=$('projectsPanel'); if(p.classList.contains('show')){ p.classList.remove('show'); return; } renderProjects(); p.classList.add('show'); });
 
-document.getElementById('theme').addEventListener('change', e => {
-  applyThemePreview(e.target.value); updateThemeHint(e.target.value);
-  if(state.slides.length) renderSlides();
-});
+document.getElementById('theme').addEventListener('change', e => { applyThemePreview(e.target.value); updateThemeHint(e.target.value); if(state.slides.length) renderSlides(); });
 document.getElementById('generateBtn').addEventListener('click', async () => {
-  const topic=$('topic').value.trim();
-  let count=Math.max(1,Math.min(MAX_SLIDES,Number($('slideCount').value)||5));
-  $('slideCount').value=count;
-  const st=$('genStatus');
-  if(!topic){ st.textContent='Укажите тему.'; st.className='status err'; return; }
-  state.topic=topic; state.theme=$('theme').value;
-  st.textContent='Генерация...'; st.className='status'; $('generateBtn').disabled=true;
+  const topic=$('topic').value.trim(); let count=Math.max(1,Math.min(MAX_SLIDES,Number($('slideCount').value)||5)); $('slideCount').value=count;
+  const st=$('genStatus'); if(!topic){ st.textContent='Укажите тему.'; st.className='status err'; return; }
+  state.topic=topic; state.theme=$('theme').value; st.textContent='Генерация...'; st.className='status'; $('generateBtn').disabled=true;
   try{
     const {wiki,facts}=await searchTopic(topic);
     if(!wiki&&!facts.length){ st.textContent='Не найдено.'; st.className='status err'; return; }
-    state.slides=buildSlides(topic,count,facts,wiki); renderSlides();
-    $('downloadBtn').disabled=false;
+    state.slides=buildSlides(topic,count,facts,wiki); renderSlides(); $('downloadBtn').disabled=false;
     st.textContent='Готово!'; st.className='status ok';
-    if(currentUser){
-      await storage.createProject(currentUser.id,{ title:topic, topic, theme:state.theme, contentStyle:'business', slides:JSON.parse(JSON.stringify(state.slides)), date:new Date().toLocaleString('ru-RU') });
-      st.textContent+=' Сохранено.';
-    }
+    if(currentUser){ await storage.createProject(currentUser.id,{ title:topic, topic, theme:state.theme, contentStyle:'business', slides:JSON.parse(JSON.stringify(state.slides)), date:new Date().toLocaleString('ru-RU') }); st.textContent+=' Сохранено.'; }
   }catch(e){ st.textContent='Ошибка: '+e.message; st.className='status err'; }
   finally{ $('generateBtn').disabled=false; }
 });
-document.getElementById('downloadBtn').addEventListener('click', async () => {
-  const b=$('downloadBtn'); b.disabled=true; b.textContent='Загрузка...';
-  try{ await exportPptx(); b.textContent='Скачать .pptx'; b.disabled=false; }
-  catch(e){ alert(e.message); b.textContent='Ошибка'; b.disabled=false; }
-});
+document.getElementById('downloadBtn').addEventListener('click', async () => { const b=$('downloadBtn'); b.disabled=true; b.textContent='Загрузка...'; try{ await exportPptx(); b.textContent='Скачать .pptx'; b.disabled=false; } catch(e){ alert(e.message); b.textContent='Ошибка'; b.disabled=false; } });
 
 /* ============ Запуск ============ */
 (async () => {
-  applyThemePreview('office');
-  updateThemeHint('office');
+  applyThemePreview('office'); updateThemeHint('office');
   try{ currentUser = await storage.getCurrentUser(); } catch(e){ currentUser=null; }
   finally{ updateBubbles(); }
 })();
