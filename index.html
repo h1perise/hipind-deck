@@ -10,7 +10,6 @@
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <style>
   :root { --ui-bg:#17191d; --ui-panel:#1f2228; --ui-border:#2c3038; --ui-text:#e2e4e9; --ui-muted:#8b919e; --ui-field:#15171b; --ui-field-border:#2c3038; --accent-btn:#5a7fff; --btn-secondary:#282c34; --btn-secondary-text:#e2e4e9; --slide-bg:#ffffff; --slide-accent:#4472C4; --slide-title:#1F1F1F; --slide-text:#3A3A3A; }
-
   * { margin:0; padding:0; box-sizing:border-box; font-family: system-ui, sans-serif; }
   html { background-color:#17191d; }
   html, body { width:100%; max-width:100%; min-height:100vh; min-height:100dvh; }
@@ -38,36 +37,18 @@
   .land-notice.show { opacity:1; }
   .land-footer { position:absolute; bottom:28px; color:#55585f; font-size:10px; letter-spacing:.34em; }
 
-  /* ===== ПУЗЫРЬ ===== */
   .user-bubble {
-    position: fixed;
-    top: 8px;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--ui-panel);
-    border: 1px solid var(--ui-border);
-    border-radius: 999px;
-    padding: 6px 12px 6px 6px;
+    position: fixed; top: 8px; z-index: 100;
+    display: flex; align-items: center; gap: 8px;
+    background: var(--ui-panel); border: 1px solid var(--ui-border);
+    border-radius: 999px; padding: 6px 12px 6px 6px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    font-size: 13px;
-    overflow: visible;
+    font-size: 13px; overflow: visible;
     max-width: calc(100% - 32px);
-    transition: left .45s cubic-bezier(.2,.8,.3,1), right .45s cubic-bezier(.2,.8,.3,1), transform .45s cubic-bezier(.2,.8,.3,1);
+    transition: left .45s cubic-bezier(.2,.8,.3,1), transform .45s cubic-bezier(.2,.8,.3,1);
   }
-  /* Гость: слева */
-  .user-bubble[data-mode="guest"] {
-    left: 16px;
-    right: auto;
-    transform: translateX(0);
-  }
-  /* Авторизован: по центру */
-  .user-bubble[data-mode="user"] {
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-  }
+  .user-bubble[data-mode="guest"] { left: 16px; right: auto; transform: translateX(0); }
+  .user-bubble[data-mode="user"] { left: 50%; right: auto; transform: translateX(-50%); }
   .user-bubble .avatar { width:32px; height:32px; border-radius:50%; background:var(--ui-field); border:1px solid var(--ui-border); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--ui-muted); overflow:hidden; flex:0 0 auto; }
   .user-bubble .avatar img { width:100%; height:100%; object-fit:cover; }
   .user-bubble .nick { font-weight:600; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -81,10 +62,7 @@
   #appRoot { width:100%; max-width:1100px; display:grid; grid-template-columns:340px 1fr; gap:24px; padding:80px 24px 24px; opacity:0; transform:translateY(30px); transition:opacity .8s, transform .8s; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y; }
   #appRoot.hidden { display:none; }
   #appRoot.show { opacity:1; transform:translateY(0); }
-  @media (max-width:860px) {
-    body { display:block; }
-    #appRoot { grid-template-columns:1fr; padding:80px 16px 32px; }
-  }
+  @media (max-width:860px) { body { display:block; } #appRoot { grid-template-columns:1fr; padding:80px 16px 32px; } }
   .panel { background:var(--ui-panel); border:1px solid var(--ui-border); border-radius:16px; padding:24px; max-width:100%; }
   h1 { font-size:18px; margin-bottom:16px; color:var(--ui-text); }
   label { display:block; font-size:11px; text-transform:uppercase; color:var(--ui-muted); margin:18px 0 8px; }
@@ -138,14 +116,12 @@
   .profile-card { position:relative; background:var(--ui-panel); border:1px solid var(--ui-border); border-radius:24px; padding:28px 24px 24px; width:100%; max-width:420px; color:var(--ui-text); box-shadow:0 30px 80px rgba(0,0,0,0.5); overflow:visible; max-height:90vh; overflow-y:auto; -webkit-overflow-scrolling:touch; }
   .profile-card h2 { text-align:center; font-size:18px; margin:4px 0 4px; }
   .profile-card .psub { text-align:center; font-size:12px; color:var(--ui-muted); margin-bottom:18px; }
-
   .profile-avatar-wrap { display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:20px; }
   .profile-avatar { width:96px; height:96px; border-radius:50%; background:var(--ui-field); border:2px solid var(--ui-border); display:flex; align-items:center; justify-content:center; font-size:36px; font-weight:700; color:var(--ui-muted); overflow:hidden; cursor:pointer; position:relative; transition:transform .15s; flex:0 0 auto; }
   .profile-avatar:hover { transform:scale(1.04); }
   .profile-avatar img { width:100%; height:100%; object-fit:cover; }
   .avatar-edit { width:36px; height:36px; border-radius:50%; background:var(--accent-btn); color:#fff; border:2px solid var(--ui-panel); display:flex; align-items:center; justify-content:center; font-size:16px; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.35); align-self:flex-end; margin-left:-28px; margin-bottom:-6px; z-index:3; }
   .avatar-edit:hover { filter:brightness(1.1); transform:translateY(-1px); }
-
   .profile-field { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; background:var(--ui-field); border:1px solid var(--ui-field-border); border-radius:12px; margin-bottom:10px; }
   .profile-field .pf-label { font-size:10px; text-transform:uppercase; color:var(--ui-muted); letter-spacing:.08em; }
   .profile-field .pf-value { font-size:14px; font-weight:600; word-break:break-all; }
@@ -157,6 +133,12 @@
   .profile-edit-row button { padding:10px 12px; font-size:13px; }
   .profile-edit-row .save-btn { background:#1f9d55; }
   .profile-edit-row .cancel-btn { background:var(--btn-secondary); color:var(--btn-secondary-text); }
+
+  .profile-lang { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; background:var(--ui-field); border:1px solid var(--ui-field-border); border-radius:12px; margin-bottom:10px; }
+  .profile-lang .pf-label { font-size:10px; text-transform:uppercase; color:var(--ui-muted); letter-spacing:.08em; }
+  .profile-lang .lang-switch { display:flex; gap:4px; }
+  .profile-lang .lang-switch button { padding:6px 12px; font-size:12px; background:transparent; border:1px solid var(--ui-border); color:var(--ui-text); }
+  .profile-lang .lang-switch button.active { background:var(--accent-btn); border-color:var(--accent-btn); color:#fff; }
 
   .profile-actions { display:flex; gap:8px; margin-top:16px; position:relative; z-index:5; flex-wrap:wrap; }
   .profile-actions button { flex:1; position:relative; z-index:5; pointer-events:auto; min-width:0; }
@@ -199,14 +181,14 @@
 
 <div class="user-bubble" id="userBubble" data-mode="guest">
   <div id="bubbleGuest" style="display:flex; gap:8px;">
-    <button id="loginBtn" type="button">Войти</button>
-    <button id="registerBtn" type="button" class="ghost">Регистрация</button>
+    <button id="loginBtn" type="button" data-i18n="login">Войти</button>
+    <button id="registerBtn" type="button" class="ghost" data-i18n="register">Регистрация</button>
   </div>
   <div id="bubbleUser" style="display:none; gap:8px; align-items:center;">
     <div class="avatar" id="userAvatar">?</div>
     <div class="nick" id="userNick">—</div>
-    <button id="openProfileBtn" class="island" type="button" title="Профиль">👤</button>
-    <button id="projectsBubble" class="island" type="button" title="Проекты">📁</button>
+    <button id="openProfileBtn" class="island" type="button" title="Профиль" data-i18n-title="profile">👤</button>
+    <button id="projectsBubble" class="island" type="button" title="Проекты" data-i18n-title="projects">📁</button>
   </div>
   <input type="file" id="avatarInput" accept="image/*" style="display:none">
 </div>
@@ -217,9 +199,9 @@
   <div class="land-content">
     <h1 class="land-title">HIPIND Deck</h1>
     <div class="land-divider"></div>
-    <p class="land-subtitle">Сервис для создания презентаций</p>
+    <p class="land-subtitle" data-i18n="subtitle">Сервис для создания презентаций</p>
     <div class="land-actions">
-      <button class="land-btn" id="startBtn" type="button">Начать творить</button>
+      <button class="land-btn" id="startBtn" type="button" data-i18n="start">Начать творить</button>
       <div class="land-notice" id="landNotice"></div>
     </div>
   </div>
@@ -228,7 +210,7 @@
 
 <div id="appRoot" class="hidden">
   <div class="projects-panel" id="projectsPanel">
-    <h3 style="margin-bottom:12px;">Мои проекты</h3>
+    <h3 style="margin-bottom:12px;" data-i18n="myProjects">Мои проекты</h3>
     <div id="projectsList"></div>
   </div>
 
@@ -242,52 +224,52 @@
           </svg>
           <h1 style="margin:0;">HIPIND Deck</h1>
         </div>
-        <label for="topic">Тема презентации</label>
+        <label for="topic" data-i18n="topicLabel">Тема презентации</label>
         <input id="topic" type="text">
-        <label for="slideCount">Количество слайдов (макс. 20)</label>
+        <label for="slideCount" data-i18n="countLabel">Количество слайдов (макс. 20)</label>
         <input id="slideCount" type="number" min="1" max="20" value="5">
-        <label for="theme">Тема PowerPoint</label>
+        <label for="theme" data-i18n="themeLabel">Тема PowerPoint</label>
         <select id="theme">
-          <option value="office">Office — синий на белом</option>
-          <option value="facet">Facet — зелёный на светло-сером</option>
-          <option value="ion">Ion — голубой на тёмно-синем</option>
-          <option value="integral">Integral — красный на белом</option>
-          <option value="retrospect">Retrospect — коричневый на бежевом</option>
-          <option value="slice">Slice — оранжевый на белом</option>
-          <option value="wisp">Wisp — салатовый на светло-зелёном</option>
-          <option value="badge">Badge — красный на белом</option>
-          <option value="banded">Banded — тёмно-синий на белом</option>
-          <option value="gallery">Gallery — голубой на почти белом</option>
-          <option value="mainevent">Main Event — золотой на чёрном</option>
-          <option value="metropolitan">Metropolitan — серый на сером</option>
-          <option value="parallax">Parallax — бирюзовый на тёмно-синем</option>
-          <option value="dividend">Dividend — зелёный на белом</option>
-          <option value="frame">Frame — серый на светло-сером</option>
-          <option value="berlin">Berlin — красный на белом</option>
-          <option value="celestial">Celestial — сиреневый на тёмно-фиолетовом</option>
-          <option value="droplet">Droplet — голубой на светло-голубом</option>
-          <option value="headline">Headline — тёмно-синий на белом</option>
-          <option value="linen">Linen — коричневый на кремовом</option>
-          <option value="mesh">Mesh — голубой на сером</option>
-          <option value="organic">Organic — зелёный на светло-зелёном</option>
-          <option value="savon">Savon — сиреневый на белом</option>
-          <option value="vivid">Vivid — розовый на белом</option>
-          <option value="waves">Waves — бирюзовый на тёмно-синем</option>
+          <option value="office" data-i18n="themeOffice">Office — синий на белом</option>
+          <option value="facet" data-i18n="themeFacet">Facet — зелёный на светло-сером</option>
+          <option value="ion" data-i18n="themeIon">Ion — голубой на тёмно-синем</option>
+          <option value="integral" data-i18n="themeIntegral">Integral — красный на белом</option>
+          <option value="retrospect" data-i18n="themeRetrospect">Retrospect — коричневый на бежевом</option>
+          <option value="slice" data-i18n="themeSlice">Slice — оранжевый на белом</option>
+          <option value="wisp" data-i18n="themeWisp">Wisp — салатовый на светло-зелёном</option>
+          <option value="badge" data-i18n="themeBadge">Badge — красный на белом</option>
+          <option value="banded" data-i18n="themeBanded">Banded — тёмно-синий на белом</option>
+          <option value="gallery" data-i18n="themeGallery">Gallery — голубой на почти белом</option>
+          <option value="mainevent" data-i18n="themeMainevent">Main Event — золотой на чёрном</option>
+          <option value="metropolitan" data-i18n="themeMetropolitan">Metropolitan — серый на сером</option>
+          <option value="parallax" data-i18n="themeParallax">Parallax — бирюзовый на тёмно-синем</option>
+          <option value="dividend" data-i18n="themeDividend">Dividend — зелёный на белом</option>
+          <option value="frame" data-i18n="themeFrame">Frame — серый на светло-сером</option>
+          <option value="berlin" data-i18n="themeBerlin">Berlin — красный на белом</option>
+          <option value="celestial" data-i18n="themeCelestial">Celestial — сиреневый на тёмно-фиолетовом</option>
+          <option value="droplet" data-i18n="themeDroplet">Droplet — голубой на светло-голубом</option>
+          <option value="headline" data-i18n="themeHeadline">Headline — тёмно-синий на белом</option>
+          <option value="linen" data-i18n="themeLinen">Linen — коричневый на кремовом</option>
+          <option value="mesh" data-i18n="themeMesh">Mesh — голубой на сером</option>
+          <option value="organic" data-i18n="themeOrganic">Organic — зелёный на светло-зелёном</option>
+          <option value="savon" data-i18n="themeSavon">Savon — сиреневый на белом</option>
+          <option value="vivid" data-i18n="themeVivid">Vivid — розовый на белом</option>
+          <option value="waves" data-i18n="themeWaves">Waves — бирюзовый на тёмно-синем</option>
         </select>
         <div class="theme-hint" id="themeHint">
           <span class="sw" id="themeHintSw"></span>
-          <span id="themeHintText">Фон #FFFFFF · Акцент #4472C4 · Стиль: левая полоса</span>
+          <span id="themeHintText" data-i18n="themeHintDefault">Фон #FFFFFF · Акцент #4472C4 · Стиль: левая полоса</span>
         </div>
-        <button class="btn-primary" id="generateBtn" type="button">Сгенерировать</button>
+        <button class="btn-primary" id="generateBtn" type="button" data-i18n="generate">Сгенерировать</button>
         <div class="status" id="genStatus"></div>
       </div>
     </div>
     <div class="panel" style="display:flex; flex-direction:column;">
       <div style="display:flex; justify-content:space-between; margin-bottom:24px;">
-        <h1 style="margin:0;">Слайды</h1>
-        <button class="btn-download" id="downloadBtn" type="button" disabled>Скачать .pptx</button>
+        <h1 style="margin:0;" data-i18n="slidesTitle">Слайды</h1>
+        <button class="btn-download" id="downloadBtn" type="button" disabled data-i18n="download">Скачать .pptx</button>
       </div>
-      <div class="slides" id="slides"><div class="empty">Презентация ещё не создана.</div></div>
+      <div class="slides" id="slides"><div class="empty" data-i18n="emptySlides">Презентация ещё не создана.</div></div>
     </div>
   </div>
   <button id="backToLandingBtn" type="button" style="position:fixed; top:60px; left:16px; width:40px; height:40px; border-radius:50%; background:var(--ui-panel); color:var(--ui-text); border:1px solid var(--ui-border); cursor:pointer;">←</button>
@@ -296,21 +278,21 @@
 <div class="modal-overlay" id="authModal">
   <div class="modal">
     <button class="close-btn" id="closeModalBtn" type="button">✕</button>
-    <h2 id="authTitle">Вход</h2>
-    <div class="subtitle" id="authSubtitle">Введите email и пароль</div>
-    <label for="authEmail">Email</label>
+    <h2 id="authTitle" data-i18n="authTitleLogin">Вход</h2>
+    <div class="subtitle" id="authSubtitle" data-i18n="authSubtitleLogin">Введите email и пароль</div>
+    <label for="authEmail" data-i18n="authEmail">Email</label>
     <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
-    <label for="authNick" id="authNickLabel" style="display:none;">Никнейм</label>
+    <label for="authNick" id="authNickLabel" style="display:none;" data-i18n="authNickLabel">Никнейм</label>
     <input id="authNick" type="text" placeholder="Никнейм" style="display:none;" autocomplete="nickname">
-    <label for="authPass">Пароль</label>
+    <label for="authPass" data-i18n="authPass">Пароль</label>
     <div class="pass-wrap">
       <input id="authPass" type="password" placeholder="Пароль" autocomplete="current-password">
       <button type="button" class="pass-toggle" id="passToggle">👁</button>
     </div>
     <div class="msg" id="authMsg"></div>
     <div class="actions">
-      <button class="btn-secondary" id="authCancelBtn" type="button" style="margin-top:0;">Отмена</button>
-      <button class="btn-primary" id="authSubmitBtn" type="button" style="margin-top:0;">Войти</button>
+      <button class="btn-secondary" id="authCancelBtn" type="button" style="margin-top:0;" data-i18n="cancel">Отмена</button>
+      <button class="btn-primary" id="authSubmitBtn" type="button" style="margin-top:0;" data-i18n="loginBtn">Войти</button>
     </div>
     <div class="alt-action" id="authAltAction"></div>
   </div>
@@ -318,8 +300,8 @@
 
 <div class="profile-overlay" id="profileModal">
   <div class="profile-card">
-    <h2>Мой профиль</h2>
-    <div class="psub">Клик по аватару или карандашу — сменить</div>
+    <h2 data-i18n="profileTitle">Мой профиль</h2>
+    <div class="psub" data-i18n="profileSub">Клик по аватару или карандашу — сменить</div>
     <div class="profile-avatar-wrap">
       <div class="profile-avatar" id="profileAvatar" title="Сменить аватар">
         <span id="profileAvatarLetter">?</span>
@@ -329,7 +311,7 @@
     </div>
     <div class="profile-field">
       <div>
-        <div class="pf-label">Никнейм</div>
+        <div class="pf-label" data-i18n="profileNick">Никнейм</div>
         <div class="pf-value" id="profileNickValue">—</div>
       </div>
       <button class="pf-edit" id="editNickBtn" type="button" title="Изменить никнейм">✎</button>
@@ -339,20 +321,27 @@
       <button class="save-btn" id="saveNickBtn" type="button">OK</button>
       <button class="cancel-btn" id="cancelNickBtn" type="button">×</button>
     </div>
+    <div class="profile-lang">
+      <div class="pf-label" data-i18n="profileLang">Язык / Language</div>
+      <div class="lang-switch">
+        <button id="langRuBtn" type="button">RU</button>
+        <button id="langEnBtn" type="button">EN</button>
+      </div>
+    </div>
     <div class="profile-msg" id="profileMsg"></div>
     <div class="profile-actions">
-      <button class="close-profile" id="closeProfileBtn" type="button">Закрыть</button>
-      <button class="logout-profile" id="logoutProfileBtn" type="button">Выйти из аккаунта</button>
-      <button class="danger" id="deleteAccountBtn" type="button">Удалить аккаунт</button>
+      <button class="close-profile" id="closeProfileBtn" type="button" data-i18n="close">Закрыть</button>
+      <button class="logout-profile" id="logoutProfileBtn" type="button" data-i18n="logout">Выйти из аккаунта</button>
+      <button class="danger" id="deleteAccountBtn" type="button" data-i18n="deleteAcc">Удалить аккаунт</button>
     </div>
 
     <div class="confirm-box" id="confirmDeleteBox">
       <div class="inner">
-        <h3>Удалить аккаунт?</h3>
-        <p>Все проекты, профиль и аватар будут удалены безвозвратно.</p>
+        <h3 data-i18n="confirmDeleteTitle">Удалить аккаунт?</h3>
+        <p data-i18n="confirmDeleteSub">Все проекты, профиль и аватар будут удалены безвозвратно.</p>
         <div class="row">
-          <button class="no" id="cancelDeleteBtn" type="button">Отмена</button>
-          <button class="yes" id="confirmDeleteBtn" type="button">Да, удалить</button>
+          <button class="no" id="cancelDeleteBtn" type="button" data-i18n="cancel">Отмена</button>
+          <button class="yes" id="confirmDeleteBtn" type="button" data-i18n="confirmDelete">Да, удалить</button>
         </div>
       </div>
     </div>
@@ -375,6 +364,114 @@ const savedCred = {
   save(email,pass){ try{ localStorage.setItem(SAVED_CRED_KEY, JSON.stringify({email,pass})); }catch(e){} },
   clear(){ try{ localStorage.removeItem(SAVED_CRED_KEY); }catch(e){} }
 };
+
+/* ============ Локализация ============ */
+const LANG_KEY = 'hipind_lang_v1';
+let currentLang = 'ru';
+try { currentLang = localStorage.getItem(LANG_KEY) || 'ru'; } catch(e) {}
+
+const I18N = {
+  ru: {
+    login: 'Войти', register: 'Регистрация', profile: 'Профиль', projects: 'Проекты',
+    subtitle: 'Сервис для создания презентаций', start: 'Начать творить',
+    topicLabel: 'Тема презентации', countLabel: 'Количество слайдов (макс. 20)', themeLabel: 'Тема PowerPoint',
+    themeOffice: 'Office — синий на белом', themeFacet: 'Facet — зелёный на светло-сером', themeIon: 'Ion — голубой на тёмно-синем',
+    themeIntegral: 'Integral — красный на белом', themeRetrospect: 'Retrospect — коричневый на бежевом', themeSlice: 'Slice — оранжевый на белом',
+    themeWisp: 'Wisp — салатовый на светло-зелёном', themeBadge: 'Badge — красный на белом', themeBanded: 'Banded — тёмно-синий на белом',
+    themeGallery: 'Gallery — голубой на почти белом', themeMainevent: 'Main Event — золотой на чёрном', themeMetropolitan: 'Metropolitan — серый на сером',
+    themeParallax: 'Parallax — бирюзовый на тёмно-синем', themeDividend: 'Dividend — зелёный на белом', themeFrame: 'Frame — серый на светло-сером',
+    themeBerlin: 'Berlin — красный на белом', themeCelestial: 'Celestial — сиреневый на тёмно-фиолетовом', themeDroplet: 'Droplet — голубой на светло-голубом',
+    themeHeadline: 'Headline — тёмно-синий на белом', themeLinen: 'Linen — коричневый на кремовом', themeMesh: 'Mesh — голубой на сером',
+    themeOrganic: 'Organic — зелёный на светло-зелёном', themeSavon: 'Savon — сиреневый на белом', themeVivid: 'Vivid — розовый на белом',
+    themeWaves: 'Waves — бирюзовый на тёмно-синем', themeHintDefault: 'Фон #FFFFFF · Акцент #4472C4 · Стиль: левая полоса',
+    generate: 'Сгенерировать', slidesTitle: 'Слайды', download: 'Скачать .pptx', emptySlides: 'Презентация ещё не создана.',
+    authTitleLogin: 'Вход', authTitleRegister: 'Регистрация',
+    authSubtitleLogin: 'Введите email и пароль', authSubtitleRegister: 'Придумайте никнейм, email и пароль',
+    authEmail: 'Email', authNickLabel: 'Никнейм', authPass: 'Пароль',
+    loginBtn: 'Войти', registerBtn: 'Зарегистрироваться', cancel: 'Отмена',
+    profileTitle: 'Мой профиль', profileSub: 'Клик по аватару или карандашу — сменить',
+    profileNick: 'Никнейм', profileLang: 'Язык / Language',
+    close: 'Закрыть', logout: 'Выйти из аккаунта', deleteAcc: 'Удалить аккаунт',
+    confirmDeleteTitle: 'Удалить аккаунт?', confirmDeleteSub: 'Все проекты, профиль и аватар будут удалены безвозвратно.',
+    confirmDelete: 'Да, удалить', myProjects: 'Мои проекты',
+    noProjects: 'Пока нет проектов.', loading: 'Загрузка…', loginFirst: 'Войдите в аккаунт.',
+    downloadShort: 'Скачать', deleteShort: 'Удалить', saved: 'Сохранено.', notFound: 'Не найдено.',
+    generating: 'Генерация...', done: 'Готово!', errorPrefix: 'Ошибка', topicMissing: 'Укажите тему.',
+    logoutNotice: 'Вы вышли из аккаунта.', loginNotice: 'Сначала войдите или зарегистрируйтесь.',
+    genIntroSuffix: 'Информация не найдена.', genConclusion: 'Основные выводы.', genNoData: 'Недостаточно данных.',
+    conclusionTitle: 'Заключение', langStatus: 'Русский', langChanged: 'Язык интерфейса: Русский',
+    pwdShort: 'Пароль не короче 6 символов.', nickShort: 'Никнейм не короче 3 символов.', emailBad: 'Введите корректный email.'
+  },
+  en: {
+    login: 'Sign in', register: 'Register', profile: 'Profile', projects: 'Projects',
+    subtitle: 'Presentation creation service', start: 'Start creating',
+    topicLabel: 'Presentation topic', countLabel: 'Number of slides (max 20)', themeLabel: 'PowerPoint theme',
+    themeOffice: 'Office — blue on white', themeFacet: 'Facet — green on light gray', themeIon: 'Ion — cyan on navy',
+    themeIntegral: 'Integral — red on white', themeRetrospect: 'Retrospect — brown on beige', themeSlice: 'Slice — orange on white',
+    themeWisp: 'Wisp — lime on light green', themeBadge: 'Badge — red on white', themeBanded: 'Banded — navy on white',
+    themeGallery: 'Gallery — blue on off-white', themeMainevent: 'Main Event — gold on black', themeMetropolitan: 'Metropolitan — gray on gray',
+    themeParallax: 'Parallax — teal on navy', themeDividend: 'Dividend — green on white', themeFrame: 'Frame — gray on light gray',
+    themeBerlin: 'Berlin — red on white', themeCelestial: 'Celestial — lilac on dark violet', themeDroplet: 'Droplet — blue on light blue',
+    themeHeadline: 'Headline — navy on white', themeLinen: 'Linen — brown on cream', themeMesh: 'Mesh — blue on gray',
+    themeOrganic: 'Organic — green on light green', themeSavon: 'Savon — lilac on white', themeVivid: 'Vivid — pink on white',
+    themeWaves: 'Waves — teal on navy', themeHintDefault: 'Background #FFFFFF · Accent #4472C4 · Style: left stripe',
+    generate: 'Generate', slidesTitle: 'Slides', download: 'Download .pptx', emptySlides: 'Presentation not created yet.',
+    authTitleLogin: 'Sign in', authTitleRegister: 'Register',
+    authSubtitleLogin: 'Enter email and password', authSubtitleRegister: 'Choose nickname, email and password',
+    authEmail: 'Email', authNickLabel: 'Nickname', authPass: 'Password',
+    loginBtn: 'Sign in', registerBtn: 'Register', cancel: 'Cancel',
+    profileTitle: 'My profile', profileSub: 'Click avatar or pencil to change',
+    profileNick: 'Nickname', profileLang: 'Language / Язык',
+    close: 'Close', logout: 'Sign out', deleteAcc: 'Delete account',
+    confirmDeleteTitle: 'Delete account?', confirmDeleteSub: 'All projects, profile and avatar will be deleted permanently.',
+    confirmDelete: 'Yes, delete', myProjects: 'My projects',
+    noProjects: 'No projects yet.', loading: 'Loading…', loginFirst: 'Please sign in.',
+    downloadShort: 'Download', deleteShort: 'Delete', saved: 'Saved.', notFound: 'Not found.',
+    generating: 'Generating...', done: 'Done!', errorPrefix: 'Error', topicMissing: 'Enter a topic.',
+    logoutNotice: 'You have signed out.', loginNotice: 'Please sign in or register first.',
+    genIntroSuffix: 'Information not found.', genConclusion: 'Key takeaways.', genNoData: 'Not enough data.',
+    conclusionTitle: 'Conclusion', langStatus: 'English', langChanged: 'Interface language: English',
+    pwdShort: 'Password must be at least 6 characters.', nickShort: 'Nickname must be at least 3 characters.', emailBad: 'Enter a valid email.'
+  }
+};
+function t(key){ return (I18N[currentLang] && I18N[currentLang][key]) || key; }
+
+function applyLang(){
+  // data-i18n
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (k && I18N[currentLang][k]) el.textContent = I18N[currentLang][k];
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => {
+    const k = el.getAttribute('data-i18n-title');
+    if (k && I18N[currentLang][k]) el.setAttribute('title', I18N[currentLang][k]);
+  });
+
+  // Заголовок/подзаголовок модалки авторизации — зависят от режима
+  const authMode = document.getElementById('authModal').dataset.mode || 'login';
+  document.getElementById('authTitle').textContent = authMode === 'register' ? t('authTitleRegister') : t('authTitleLogin');
+  document.getElementById('authSubtitle').textContent = authMode === 'register' ? t('authSubtitleRegister') : t('authSubtitleLogin');
+  document.getElementById('authSubmitBtn').textContent = authMode === 'register' ? t('registerBtn') : t('loginBtn');
+
+  // Кнопки языка
+  document.getElementById('langRuBtn').classList.toggle('active', currentLang === 'ru');
+  document.getElementById('langEnBtn').classList.toggle('active', currentLang === 'en');
+
+  // Пустое состояние слайдов, если нет презентации
+  const emptyDiv = document.querySelector('#slides .empty');
+  if (emptyDiv) emptyDiv.textContent = t('emptySlides');
+
+  // HTML lang
+  document.documentElement.setAttribute('lang', currentLang);
+
+  // Обновить подсказку темы под язык
+  updateThemeHint(document.getElementById('theme').value);
+}
+function setLang(lang){
+  currentLang = (lang === 'en') ? 'en' : 'ru';
+  try { localStorage.setItem(LANG_KEY, currentLang); } catch(e) {}
+  applyLang();
+}
 
 /* ============ Auth ============ */
 const storage = {
@@ -436,7 +533,7 @@ const storage = {
     if(!sb) return [];
     const { data, error } = await sb.from('projects').select('id, title, topic, theme, content_style, slides, created_at').eq('user_id',id).order('created_at',{ascending:false});
     if(error){ console.warn(error); return []; }
-    return (data||[]).map(p=>({ id:p.id, title:p.title, topic:p.topic, theme:p.theme, contentStyle:p.content_style, slides:p.slides, date:new Date(p.created_at).toLocaleString('ru-RU') }));
+    return (data||[]).map(p=>({ id:p.id, title:p.title, topic:p.topic, theme:p.theme, contentStyle:p.content_style, slides:p.slides, date:new Date(p.created_at).toLocaleString(currentLang === 'en' ? 'en-US' : 'ru-RU') }));
   },
   async createProject(id,project){
     if(!sb) return;
@@ -457,15 +554,13 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 /* ============ Кубики ============ */
 let landSquaresList = [];
 let squaresAnimId = null;
-
 function spawnSquares(){
   const c=$('landSquares'); if(!c) return;
   c.innerHTML=''; landSquaresList=[];
   const rnd=(a,b)=>Math.random()*(b-a)+a;
   const vw = window.innerWidth || 1200;
   const vh = window.innerHeight || 800;
-  const N = 40;
-  for(let i=0;i<N;i++){
+  for(let i=0;i<40;i++){
     const s = rnd(8,64);
     const sq = document.createElement('span');
     sq.className = 'land-sq';
@@ -507,7 +602,7 @@ startSquares();
 let noticeTimer=null;
 function showNotice(text){ const el=$('landNotice'); el.textContent=text; el.classList.add('show'); if(noticeTimer)clearTimeout(noticeTimer); noticeTimer=setTimeout(()=>el.classList.remove('show'),4000); }
 
-/* ============ Пузырёк: переключение гость/авторизован ============ */
+/* ============ Пузырёк ============ */
 function setBubbleMode(mode){
   const b = $('userBubble');
   if(!b) return;
@@ -549,15 +644,10 @@ function showAuth(mode){
   if(saved){ $('authEmail').value=saved.email; $('authPass').value=saved.pass; }
   if(mode==='register'){
     $('authNickLabel').style.display=''; $('authNick').style.display='';
-    $('authTitle').textContent='Регистрация';
-    $('authSubtitle').textContent='Придумайте никнейм, email и пароль';
-    $('authSubmitBtn').textContent='Зарегистрироваться';
   } else {
     $('authNickLabel').style.display='none'; $('authNick').style.display='none';
-    $('authTitle').textContent='Вход';
-    $('authSubtitle').textContent='Введите email и пароль';
-    $('authSubmitBtn').textContent='Войти';
   }
+  applyLang();
   $('authModal').classList.add('show');
   setTimeout(()=>$('authEmail').focus(),50);
 }
@@ -569,9 +659,9 @@ async function submitAuth(){
   const nick=($('authNick').value||'').trim();
   const pass=$('authPass').value||'';
   const msg=$('authMsg'); msg.className='msg'; msg.textContent='';
-  if(!email||!email.includes('@')){ msg.className='msg err'; msg.textContent='Введите корректный email.'; return; }
-  if(pass.length<6){ msg.className='msg err'; msg.textContent='Пароль не короче 6 символов.'; return; }
-  if(mode==='register'&&nick.length<3){ msg.className='msg err'; msg.textContent='Никнейм не короче 3 символов.'; return; }
+  if(!email||!email.includes('@')){ msg.className='msg err'; msg.textContent=t('emailBad'); return; }
+  if(pass.length<6){ msg.className='msg err'; msg.textContent=t('pwdShort'); return; }
+  if(mode==='register'&&nick.length<3){ msg.className='msg err'; msg.textContent=t('nickShort'); return; }
   $('authSubmitBtn').disabled=true; $('authSubmitBtn').textContent='...';
   try {
     const user = mode==='register' ? await storage.signUp(email,pass,nick) : await storage.signIn(email,pass);
@@ -579,10 +669,10 @@ async function submitAuth(){
     msg.className='msg ok'; msg.textContent=mode==='register'?'Успешно!':'Вход выполнен.';
     setTimeout(()=>{ hideAuth(); updateBubbles(); animateToApp(); },300);
   } catch(e){ msg.className='msg err'; msg.textContent=e.message||'Неизвестная ошибка'; }
-  finally { $('authSubmitBtn').disabled=false; $('authSubmitBtn').textContent=mode==='register'?'Зарегистрироваться':'Войти'; }
+  finally { $('authSubmitBtn').disabled=false; applyLang(); }
 }
 
-/* ============ Выход: сброс + лендинг ============ */
+/* ============ Выход ============ */
 async function doLogout(ev){
   const btn = ev && ev.currentTarget ? ev.currentTarget : null;
   const oldText = btn ? btn.textContent : '';
@@ -591,20 +681,16 @@ async function doLogout(ev){
     const confirmBox = document.getElementById('confirmDeleteBox');
     if (confirmBox) confirmBox.classList.remove('show');
     if (typeof deleteCooldownTimer !== 'undefined' && deleteCooldownTimer) { clearInterval(deleteCooldownTimer); deleteCooldownTimer = null; }
-
     await storage.signOut();
     currentUser = null;
     savedCred.clear();
-
     state.slides = []; state.topic = ''; renderSlides();
     const dlBtn = document.getElementById('downloadBtn'); if (dlBtn) dlBtn.disabled = true;
-
     closeProfile();
-    updateBubbles();        // ← пузырёк переедет влево (data-mode="guest")
-    showLanding();          // ← откроется лендинг
-
+    updateBubbles();
+    showLanding();
     const notice = document.getElementById('landNotice');
-    if (notice) { notice.textContent = 'Вы вышли из аккаунта.'; notice.classList.add('show'); setTimeout(() => notice.classList.remove('show'), 3000); }
+    if (notice) { notice.textContent = t('logoutNotice'); notice.classList.add('show'); setTimeout(() => notice.classList.remove('show'), 3000); }
   } catch (e) {
     alert('Ошибка выхода: ' + (e.message || e));
   } finally {
@@ -614,7 +700,7 @@ async function doLogout(ev){
 
 /* ============ Переходы ============ */
 function animateToApp(){
-  if(!currentUser){ showAuth('login'); showNotice('Сначала войдите или зарегистрируйтесь.'); return; }
+  if(!currentUser){ showAuth('login'); showNotice(t('loginNotice')); return; }
   const landing=$('landing'), app=$('appRoot');
   landing.classList.add('blur-warp'); stopSquares();
   setTimeout(()=>{
@@ -634,11 +720,11 @@ function showLanding(){
 /* ============ Проекты ============ */
 async function renderProjects(){
   const l=$('projectsList');
-  if(!currentUser){ l.innerHTML='<div class="empty" style="padding:20px;">Войдите в аккаунт.</div>'; return; }
-  l.innerHTML='<div class="empty" style="padding:20px;">Загрузка…</div>';
+  if(!currentUser){ l.innerHTML='<div class="empty" style="padding:20px;">'+t('loginFirst')+'</div>'; return; }
+  l.innerHTML='<div class="empty" style="padding:20px;">'+t('loading')+'</div>';
   const ps = await storage.listProjects(currentUser.id);
-  if(!ps.length){ l.innerHTML='<div class="empty" style="padding:20px;">Пока нет проектов.</div>'; return; }
-  l.innerHTML=ps.map(p=>`<div class="project-item"><div class="title">${esc(p.title)}</div><div><button class="dl-btn" data-id="${p.id}" type="button">Скачать</button><button class="del-btn" data-del="${p.id}" type="button">✕</button></div></div>`).join('');
+  if(!ps.length){ l.innerHTML='<div class="empty" style="padding:20px;">'+t('noProjects')+'</div>'; return; }
+  l.innerHTML=ps.map(p=>`<div class="project-item"><div class="title">${esc(p.title)}</div><div><button class="dl-btn" data-id="${p.id}" type="button">${t('downloadShort')}</button><button class="del-btn" data-del="${p.id}" type="button">✕</button></div></div>`).join('');
   l.querySelectorAll('.dl-btn').forEach(b=>b.onclick=()=>downloadProject(b.dataset.id));
   l.querySelectorAll('.del-btn').forEach(b=>b.onclick=async()=>{ await storage.deleteProject(currentUser.id, b.dataset.del); renderProjects(); });
 }
@@ -680,8 +766,18 @@ const THEMES={
   waves:{bg:'0B2545',accent:'4BACC6',title:'FFFFFF',text:'C8DCE6',decor:'corner-shape'}
 };
 function getTheme(k){ return THEMES[k]||THEMES.office; }
-function decorName(d){ return ({'left-stripe':'левая полоса','top-bar':'верхняя полоса','bottom-bar':'нижняя полоса','corner-shape':'угловая фигура','double-line':'двойная линия'})[d]||d; }
-function updateThemeHint(k){ const th=getTheme(k); $('themeHintSw').style.background='#'+th.bg; $('themeHintSw').style.borderColor='#'+th.accent; $('themeHintText').textContent='Фон #'+th.bg+' · Акцент #'+th.accent+' · Стиль: '+decorName(th.decor); }
+function decorName(d){
+  if(currentLang === 'en'){
+    return ({'left-stripe':'left stripe','top-bar':'top bar','bottom-bar':'bottom bar','corner-shape':'corner shape','double-line':'double line'})[d]||d;
+  }
+  return ({'left-stripe':'левая полоса','top-bar':'верхняя полоса','bottom-bar':'нижняя полоса','corner-shape':'угловая фигура','double-line':'двойная линия'})[d]||d;
+}
+function updateThemeHint(k){
+  const th=getTheme(k);
+  $('themeHintSw').style.background='#'+th.bg; $('themeHintSw').style.borderColor='#'+th.accent;
+  if(currentLang === 'en') $('themeHintText').textContent='Background #'+th.bg+' · Accent #'+th.accent+' · Style: '+decorName(th.decor);
+  else $('themeHintText').textContent='Фон #'+th.bg+' · Акцент #'+th.accent+' · Стиль: '+decorName(th.decor);
+}
 function applyThemePreview(k){ const th=getTheme(k); const r=document.documentElement; r.style.setProperty('--slide-bg','#'+th.bg); r.style.setProperty('--slide-accent','#'+th.accent); r.style.setProperty('--slide-title','#'+th.title); r.style.setProperty('--slide-text','#'+th.text); }
 
 /* ============ Wikipedia ============ */
@@ -710,9 +806,10 @@ async function wikiFull(topic,lang){
   }catch(e){ return null; }
 }
 async function searchTopic(topic){
-  const [rs,es,rf,ef]=await Promise.all([wikiSummary(topic,'ru'),wikiSummary(topic,'en'),wikiFull(topic,'ru'),wikiFull(topic,'en')]);
-  const wiki=(rs&&rs.extract&&rs.extract.length>50)?rs:es;
-  const full=(rf&&rf.text&&rf.text.length>200)?rf:ef;
+  const langs = currentLang === 'en' ? ['en','ru'] : ['ru','en'];
+  const [s1,s2,f1,f2] = await Promise.all([wikiSummary(topic,langs[0]),wikiSummary(topic,langs[1]),wikiFull(topic,langs[0]),wikiFull(topic,langs[1])]);
+  const wiki=(s1&&s1.extract&&s1.extract.length>50)?s1:s2;
+  const full=(f1&&f1.text&&f1.text.length>200)?f1:f2;
   const facts=[];
   if(full&&full.text){ full.text.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(s=>s.length>40&&s.length<400).slice(2).forEach(s=>facts.push(s)); }
   return { wiki, facts };
@@ -722,31 +819,31 @@ const MAX_SLIDES = 20;
 function buildSlides(topic,count,facts,wiki){
   const limit = Math.max(1, Math.min(MAX_SLIDES, Number(count)||5));
   const slides=[];
-  const intro = (wiki&&wiki.extract) ? wiki.extract : (facts[0]||'Информация не найдена.');
+  const intro = (wiki&&wiki.extract) ? wiki.extract : (facts[0]||t('genIntroSuffix'));
   slides.push({ title:topic, body:[intro], isIntro:true });
   const middleCount = Math.max(0, limit - 2);
   for(let i=0;i<middleCount;i++){
     const body=[];
     if(i<facts.length) body.push('• '+facts[i]);
-    else if(wiki&&wiki.extract){ const ss=wiki.extract.split(/(?<=[.!?])\s+/).filter(s=>s.length>20); if(ss.length) body.push('• '+(ss[i%ss.length]||'Дополнительно.')); else body.push('• Недостаточно данных.'); }
-    else body.push('• Недостаточно данных.');
+    else if(wiki&&wiki.extract){ const ss=wiki.extract.split(/(?<=[.!?])\s+/).filter(s=>s.length>20); if(ss.length) body.push('• '+(ss[i%ss.length]||t('genNoData'))); else body.push('• '+t('genNoData')); }
+    else body.push('• '+t('genNoData'));
     slides.push({ title:'', body });
   }
-  if(limit>1){ let c='Основные выводы.'; const last=facts.length?facts[facts.length-1]:''; if(last&&last.length>40) c=last; slides.push({ title:'Заключение', body:['• '+c] }); }
+  if(limit>1){ let c=t('genConclusion'); const last=facts.length?facts[facts.length-1]:''; if(last&&last.length>40) c=last; slides.push({ title:t('conclusionTitle'), body:['• '+c] }); }
   return slides.slice(0,limit);
 }
 
 function renderSlides(){
   const c=$('slides');
-  if(!state.slides.length){ c.innerHTML='<div class="empty">Презентация пуста.</div>'; return; }
+  if(!state.slides.length){ c.innerHTML='<div class="empty">'+t('emptySlides')+'</div>'; return; }
   c.innerHTML=state.slides.map(s=>{
     const titleHtml = s.title ? `<div class="slide-title">${esc(s.title)}</div>` : '';
     return `<div class="slide">${titleHtml}<div class="slide-body">${s.body.map(esc).join('\n')}</div></div>`;
   }).join('');
 }
 async function exportPptx(){
-  if(!state.slides.length) throw new Error('Нет слайдов.');
-  if(typeof PptxGenJS==='undefined') throw new Error('Библиотека экспорта не загружена.');
+  if(!state.slides.length) throw new Error('No slides.');
+  if(typeof PptxGenJS==='undefined') throw new Error('PPTX library not loaded.');
   const th=getTheme(state.theme); const pptx=new PptxGenJS(); pptx.layout='LAYOUT_16x9';
   state.slides.forEach(s=>{
     const sl=pptx.addSlide(); sl.background={color:th.bg};
@@ -769,25 +866,26 @@ function openProfile(){
   $('editNickRow').classList.remove('active');
   $('confirmDeleteBox').classList.remove('show');
   resetDeleteCooldown();
+  applyLang();
   $('profileModal').classList.add('show');
 }
 function closeProfile(){ $('profileModal').classList.remove('show'); }
 function showEditNick(){ $('editNickRow').classList.add('active'); $('editNickInput').value=currentUser.nick||''; $('editNickInput').focus(); }
 async function saveNick(){
   const nick=($('editNickInput').value||'').trim(); const msg=$('profileMsg');
-  if(nick.length<3){ msg.className='profile-msg err'; msg.textContent='Никнейм не короче 3 символов.'; return; }
+  if(nick.length<3){ msg.className='profile-msg err'; msg.textContent=t('nickShort'); return; }
   if(nick===currentUser.nick){ $('editNickRow').classList.remove('active'); return; }
   const { data: existing } = await sb.from('profiles').select('id').eq('display_name',nick).maybeSingle();
-  if(existing && existing.id!==currentUser.id){ msg.className='profile-msg err'; msg.textContent='Никнейм уже занят.'; return; }
-  try{ await storage.updateProfile(currentUser.id,{display_name:nick}); currentUser.nick=nick; updateBubbles(); updateProfileView(); $('editNickRow').classList.remove('active'); msg.className='profile-msg ok'; msg.textContent='Никнейм обновлён.'; }
+  if(existing && existing.id!==currentUser.id){ msg.className='profile-msg err'; msg.textContent=currentLang==='en'?'Nickname already taken.':'Никнейм уже занят.'; return; }
+  try{ await storage.updateProfile(currentUser.id,{display_name:nick}); currentUser.nick=nick; updateBubbles(); updateProfileView(); $('editNickRow').classList.remove('active'); msg.className='profile-msg ok'; msg.textContent=currentLang==='en'?'Nickname updated.':'Никнейм обновлён.'; }
   catch(e){ msg.className='profile-msg err'; msg.textContent=e.message; }
 }
 async function saveAvatarFromFile(file){
   if(!file||!currentUser) return;
   const r=new FileReader();
   r.onload=async()=>{
-    try{ currentUser.avatar=r.result; await storage.updateProfile(currentUser.id,{avatar:r.result}); updateBubbles(); updateProfileView(); $('profileMsg').className='profile-msg ok'; $('profileMsg').textContent='Аватар обновлён.'; }
-    catch(err){ $('profileMsg').className='profile-msg err'; $('profileMsg').textContent='Не удалось сохранить аватар: '+err.message; }
+    try{ currentUser.avatar=r.result; await storage.updateProfile(currentUser.id,{avatar:r.result}); updateBubbles(); updateProfileView(); $('profileMsg').className='profile-msg ok'; $('profileMsg').textContent=currentLang==='en'?'Avatar updated.':'Аватар обновлён.'; }
+    catch(err){ $('profileMsg').className='profile-msg err'; $('profileMsg').textContent=(currentLang==='en'?'Failed to save avatar: ':'Не удалось сохранить аватар: ')+err.message; }
   };
   r.readAsDataURL(file);
 }
@@ -795,27 +893,27 @@ async function saveAvatarFromFile(file){
 /* ============ КУЛДАУН 10 СЕК ============ */
 const DELETE_COOLDOWN_SEC = 10;
 let deleteCooldownTimer = null;
-function resetDeleteCooldown(){ if(deleteCooldownTimer){ clearInterval(deleteCooldownTimer); deleteCooldownTimer=null; } const btn=$('confirmDeleteBtn'); if(!btn) return; btn.disabled = true; btn.textContent = 'Да, удалить (10)'; }
+function resetDeleteCooldown(){ if(deleteCooldownTimer){ clearInterval(deleteCooldownTimer); deleteCooldownTimer=null; } const btn=$('confirmDeleteBtn'); if(!btn) return; btn.disabled = true; btn.textContent = (currentLang==='en'?'Yes, delete (10)':'Да, удалить (10)'); }
 function startDeleteCooldown(){
   resetDeleteCooldown(); const btn=$('confirmDeleteBtn'); let left = DELETE_COOLDOWN_SEC;
-  deleteCooldownTimer = setInterval(()=>{ left--; if(left > 0){ btn.textContent = 'Да, удалить ('+left+')'; } else { clearInterval(deleteCooldownTimer); deleteCooldownTimer=null; btn.disabled = false; btn.textContent = 'Да, удалить'; } }, 1000);
+  deleteCooldownTimer = setInterval(()=>{ left--; if(left > 0){ btn.textContent = (currentLang==='en'?'Yes, delete (':'Да, удалить (')+left+')'; } else { clearInterval(deleteCooldownTimer); deleteCooldownTimer=null; btn.disabled = false; btn.textContent = t('confirmDelete'); } }, 1000);
 }
 function isDeleteConfirmReady(){ const btn=$('confirmDeleteBtn'); return !!(btn && !btn.disabled); }
 async function doDeleteAccount(){
-  if(!currentUser){ alert('Сначала войдите в аккаунт.'); return; }
-  if(!currentUser.id){ alert('Нет ID пользователя — перезайдите.'); return; }
+  if(!currentUser){ alert('Sign in first / Сначала войдите.'); return; }
+  if(!currentUser.id){ alert('No user ID — re-login.'); return; }
   $('confirmDeleteBox').classList.remove('show');
   const btn=$('deleteAccountBtn'); btn.disabled=true; const old=btn.textContent; btn.textContent='…';
   try{
     const report = await storage.deleteAccount(currentUser.id);
     savedCred.clear(); currentUser=null; updateBubbles(); closeProfile(); showLanding();
     state.slides=[]; state.topic=''; renderSlides(); $('downloadBtn').disabled=true;
-    let msg='Аккаунт удалён.';
-    if(!report.profileDeleted && !report.profileWiped) msg='Вы вышли. Профиль в базе остался из-за RLS.';
-    else if(!report.profileDeleted && report.profileWiped) msg='Профиль обнулён, вы вышли. Физическое удаление заблокировано RLS.';
+    let msg = currentLang==='en' ? 'Account deleted.' : 'Аккаунт удалён.';
+    if(!report.profileDeleted && !report.profileWiped) msg = currentLang==='en' ? 'Signed out. Profile in DB remains due to RLS.' : 'Вы вышли. Профиль в базе остался из-за RLS.';
+    else if(!report.profileDeleted && report.profileWiped) msg = currentLang==='en' ? 'Profile wiped, signed out. Hard delete blocked by RLS.' : 'Профиль обнулён, вы вышли. Физическое удаление заблокировано RLS.';
     setTimeout(()=>{ $('landNotice').textContent=msg; $('landNotice').classList.add('show'); },100);
-  }catch(e){ alert('Ошибка удаления: '+(e.message||e)); }
-  finally{ btn.disabled=false; btn.textContent=old||'Удалить аккаунт'; }
+  }catch(e){ alert((currentLang==='en'?'Delete failed: ':'Ошибка удаления: ')+(e.message||e)); }
+  finally{ btn.disabled=false; btn.textContent=old||t('deleteAcc'); }
 }
 
 /* ============ Обработчики ============ */
@@ -826,7 +924,7 @@ document.getElementById('authCancelBtn').addEventListener('click', hideAuth);
 document.getElementById('authSubmitBtn').addEventListener('click', submitAuth);
 document.getElementById('authPass').addEventListener('keydown', e => { if(e.key==='Enter') submitAuth(); });
 document.getElementById('authModal').addEventListener('click', e => { if(e.target.id==='authModal') hideAuth(); });
-document.getElementById('passToggle').addEventListener('click', () => { const p=$('authPass'), t=$('passToggle'); if(p.type==='password'){ p.type='text'; t.textContent='🙈'; } else { p.type='password'; t.textContent='👁'; } });
+document.getElementById('passToggle').addEventListener('click', () => { const p=$('authPass'), t2=$('passToggle'); if(p.type==='password'){ p.type='text'; t2.textContent='🙈'; } else { p.type='password'; t2.textContent='👁'; } });
 
 document.getElementById('openProfileBtn').addEventListener('click', openProfile);
 document.getElementById('logoutProfileBtn').addEventListener('click', doLogout);
@@ -839,9 +937,13 @@ document.getElementById('cancelNickBtn').addEventListener('click', () => $('edit
 document.getElementById('closeProfileBtn').addEventListener('click', closeProfile);
 document.getElementById('profileModal').addEventListener('click', e => { if(e.target.id==='profileModal') closeProfile(); });
 
-document.getElementById('deleteAccountBtn').addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); if(!currentUser){ alert('Сначала войдите в аккаунт.'); return; } $('confirmDeleteBox').classList.add('show'); startDeleteCooldown(); });
+document.getElementById('deleteAccountBtn').addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); if(!currentUser){ alert(currentLang==='en'?'Sign in first.':'Сначала войдите в аккаунт.'); return; } $('confirmDeleteBox').classList.add('show'); startDeleteCooldown(); });
 document.getElementById('cancelDeleteBtn').addEventListener('click', () => { $('confirmDeleteBox').classList.remove('show'); resetDeleteCooldown(); });
 document.getElementById('confirmDeleteBtn').addEventListener('click', () => { if(!isDeleteConfirmReady()) return; doDeleteAccount(); });
+
+/* Кнопки языка */
+document.getElementById('langRuBtn').addEventListener('click', () => setLang('ru'));
+document.getElementById('langEnBtn').addEventListener('click', () => setLang('en'));
 
 document.getElementById('backToLandingBtn').addEventListener('click', showLanding);
 
@@ -850,22 +952,23 @@ document.getElementById('projectsBubble').addEventListener('click', () => { cons
 document.getElementById('theme').addEventListener('change', e => { applyThemePreview(e.target.value); updateThemeHint(e.target.value); if(state.slides.length) renderSlides(); });
 document.getElementById('generateBtn').addEventListener('click', async () => {
   const topic=$('topic').value.trim(); let count=Math.max(1,Math.min(MAX_SLIDES,Number($('slideCount').value)||5)); $('slideCount').value=count;
-  const st=$('genStatus'); if(!topic){ st.textContent='Укажите тему.'; st.className='status err'; return; }
-  state.topic=topic; state.theme=$('theme').value; st.textContent='Генерация...'; st.className='status'; $('generateBtn').disabled=true;
+  const st=$('genStatus'); if(!topic){ st.textContent=t('topicMissing'); st.className='status err'; return; }
+  state.topic=topic; state.theme=$('theme').value; st.textContent=t('generating'); st.className='status'; $('generateBtn').disabled=true;
   try{
     const {wiki,facts}=await searchTopic(topic);
-    if(!wiki&&!facts.length){ st.textContent='Не найдено.'; st.className='status err'; return; }
+    if(!wiki&&!facts.length){ st.textContent=t('notFound'); st.className='status err'; return; }
     state.slides=buildSlides(topic,count,facts,wiki); renderSlides(); $('downloadBtn').disabled=false;
-    st.textContent='Готово!'; st.className='status ok';
-    if(currentUser){ await storage.createProject(currentUser.id,{ title:topic, topic, theme:state.theme, contentStyle:'business', slides:JSON.parse(JSON.stringify(state.slides)), date:new Date().toLocaleString('ru-RU') }); st.textContent+=' Сохранено.'; }
-  }catch(e){ st.textContent='Ошибка: '+e.message; st.className='status err'; }
+    st.textContent=t('done'); st.className='status ok';
+    if(currentUser){ await storage.createProject(currentUser.id,{ title:topic, topic, theme:state.theme, contentStyle:'business', slides:JSON.parse(JSON.stringify(state.slides)) }); st.textContent+=' '+t('saved'); }
+  }catch(e){ st.textContent=t('errorPrefix')+': '+e.message; st.className='status err'; }
   finally{ $('generateBtn').disabled=false; }
 });
-document.getElementById('downloadBtn').addEventListener('click', async () => { const b=$('downloadBtn'); b.disabled=true; b.textContent='Загрузка...'; try{ await exportPptx(); b.textContent='Скачать .pptx'; b.disabled=false; } catch(e){ alert(e.message); b.textContent='Ошибка'; b.disabled=false; } });
+document.getElementById('downloadBtn').addEventListener('click', async () => { const b=$('downloadBtn'); b.disabled=true; const old=b.textContent; b.textContent='...'; try{ await exportPptx(); b.textContent=old; b.disabled=false; } catch(e){ alert(e.message); b.textContent=old; b.disabled=false; } });
 
 /* ============ Запуск ============ */
 (async () => {
   applyThemePreview('office'); updateThemeHint('office');
+  applyLang();
   try{ currentUser = await storage.getCurrentUser(); } catch(e){ currentUser=null; }
   finally{ updateBubbles(); }
 })();
