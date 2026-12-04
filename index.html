@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#17191d" id="metaThemeColor">
-<title>HIPIND Deck</title>
+<title>Deck</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%230f1115'/%3E%3Crect x='24' y='24' width='132' height='132' rx='28' stroke='%23ffffff' stroke-width='10' transform='rotate(45 90 90)' fill='none'/%3E%3Crect x='44' y='44' width='92' height='92' rx='16' fill='%23ffffff' transform='rotate(45 90 90)'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <style>
   :root { --ui-bg:#17191d; --ui-panel:#1f2228; --ui-border:#2c3038; --ui-text:#e2e4e9; --ui-muted:#8b919e; --ui-field:#15171b; --ui-field-border:#2c3038; --accent-btn:#5a7fff; --btn-secondary:#282c34; --btn-secondary-text:#e2e4e9; --slide-bg:#ffffff; --slide-accent:#4472C4; --slide-title:#1F1F1F; --slide-text:#3A3A3A; }
+
   * { margin:0; padding:0; box-sizing:border-box; font-family: system-ui, sans-serif; }
   html { background-color:#17191d; }
   html, body { width:100%; max-width:100%; min-height:100vh; min-height:100dvh; }
@@ -29,13 +30,18 @@
   .land-content { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; }
   .land-title { font-size:clamp(48px,11vw,150px); font-weight:800; line-height:1; text-transform:uppercase; color:#ffffff; text-shadow:0 0 40px rgba(255,255,255,0.15); }
   .land-divider { width:72px; height:2px; margin:36px auto; background:#9a9a9a; opacity:.8; }
-  .land-subtitle { font-size:clamp(15px,2.2vw,24px); font-weight:300; letter-spacing:.16em; text-transform:uppercase; color:#b8bcc4; }
+  
+  /* Новое описание */
+  .land-subtitle { font-size:clamp(15px,2.2vw,24px); font-weight:300; letter-spacing:.16em; text-transform:uppercase; color:#b8bcc4; margin-top: 8px; }
+  
   .land-actions { margin-top:44px; display:flex; flex-direction:column; align-items:center; }
   .land-btn { cursor:pointer; background:#ffffff; color:#0d0e11; border-radius:999px; padding:18px 48px; font-size:15px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; transition:transform .15s, opacity .3s; border:1px solid #fff; }
   .land-btn:hover { transform:translateY(-2px); filter:brightness(1.06); }
   .land-notice { margin-top:16px; font-size:13px; color:#ffb4b4; opacity:0; transition:opacity .25s; min-height:20px; }
   .land-notice.show { opacity:1; }
-  .land-footer { position:absolute; bottom:28px; color:#55585f; font-size:10px; letter-spacing:.34em; }
+  
+  /* Маленькая надпись HIPIND внизу */
+  .land-footer { position:absolute; bottom:28px; color:#55585f; font-size:10px; letter-spacing:.34em; text-transform:uppercase; }
 
   .user-bubble {
     position: fixed; top: 8px; z-index: 100;
@@ -82,7 +88,6 @@
   .empty { color:var(--ui-muted); text-align:center; padding:80px 20px; font-size:14px; }
   .status { font-size:12px; color:var(--ui-muted); margin-top:12px; }
   .status.ok { color:#3ecf8e; } .status.err { color:#ff6b6b; }
-  .panel-header { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
 
   .projects-panel { position:fixed; top:64px; left:50%; transform:translateX(-50%); z-index:150; width:92%; max-width:420px; background:var(--ui-panel); border:1px solid var(--ui-border); border-radius:16px; padding:16px; box-shadow:0 20px 60px rgba(0,0,0,0.4); display:none; max-height:70vh; overflow-y:auto; -webkit-overflow-scrolling:touch; }
   .projects-panel.show { display:block; }
@@ -133,13 +138,11 @@
   .profile-edit-row button { padding:10px 12px; font-size:13px; }
   .profile-edit-row .save-btn { background:#1f9d55; }
   .profile-edit-row .cancel-btn { background:var(--btn-secondary); color:var(--btn-secondary-text); }
-
   .profile-lang { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; background:var(--ui-field); border:1px solid var(--ui-field-border); border-radius:12px; margin-bottom:10px; }
   .profile-lang .pf-label { font-size:10px; text-transform:uppercase; color:var(--ui-muted); letter-spacing:.08em; }
   .profile-lang .lang-switch { display:flex; gap:4px; }
   .profile-lang .lang-switch button { padding:6px 12px; font-size:12px; background:transparent; border:1px solid var(--ui-border); color:var(--ui-text); }
   .profile-lang .lang-switch button.active { background:var(--accent-btn); border-color:var(--accent-btn); color:#fff; }
-
   .profile-actions { display:flex; gap:8px; margin-top:16px; position:relative; z-index:5; flex-wrap:wrap; }
   .profile-actions button { flex:1; position:relative; z-index:5; pointer-events:auto; min-width:0; }
   .profile-actions .close-profile { background:var(--btn-secondary); color:var(--btn-secondary-text); }
@@ -148,11 +151,9 @@
   .profile-actions .danger { background:#dc2626; color:#fff; flex-basis:100%; }
   .profile-actions .danger:hover { filter:brightness(1.1); }
   .profile-actions .danger:disabled { opacity:.5; cursor:not-allowed; filter:none; }
-
   .profile-msg { font-size:12px; text-align:center; min-height:16px; margin-top:8px; }
   .profile-msg.err { color:#ff6b6b; }
   .profile-msg.ok { color:#3ecf8e; }
-
   .confirm-box { position:absolute; inset:0; background:rgba(0,0,0,0.55); display:none; align-items:center; justify-content:center; padding:20px; border-radius:24px; z-index:10; }
   .confirm-box.show { display:flex; }
   .confirm-box .inner { background:var(--ui-panel); border:1px solid var(--ui-border); border-radius:16px; padding:20px; max-width:320px; width:100%; }
@@ -197,9 +198,9 @@
   <div class="land-squares" id="landSquares"></div>
   <div class="land-glow"></div>
   <div class="land-content">
-    <h1 class="land-title">HIPIND Deck</h1>
+    <h1 class="land-title">Deck</h1>
     <div class="land-divider"></div>
-    <p class="land-subtitle" data-i18n="subtitle">Сервис для создания презентаций</p>
+    <p class="land-subtitle" data-i18n="subtitle">Превращаем мысли в слайды за секунды</p>
     <div class="land-actions">
       <button class="land-btn" id="startBtn" type="button" data-i18n="start">Начать творить</button>
       <div class="land-notice" id="landNotice"></div>
@@ -217,13 +218,6 @@
   <div style="display:contents;">
     <div>
       <div class="panel">
-        <div class="panel-header">
-          <svg width="32" height="32" viewBox="0 0 180 180" fill="none">
-            <rect x="24" y="24" width="132" height="132" rx="28" stroke="currentColor" stroke-width="10" transform="rotate(45 90 90)"/>
-            <rect x="44" y="44" width="92" height="92" rx="16" fill="currentColor" transform="rotate(45 90 90)"/>
-          </svg>
-          <h1 style="margin:0;">HIPIND Deck</h1>
-        </div>
         <label for="topic" data-i18n="topicLabel">Тема презентации</label>
         <input id="topic" type="text">
         <label for="slideCount" data-i18n="countLabel">Количество слайдов (макс. 20)</label>
@@ -373,7 +367,7 @@ try { currentLang = localStorage.getItem(LANG_KEY) || 'ru'; } catch(e) {}
 const I18N = {
   ru: {
     login: 'Войти', register: 'Регистрация', profile: 'Профиль', projects: 'Проекты',
-    subtitle: 'Сервис для создания презентаций', start: 'Начать творить',
+    subtitle: 'Превращаем мысли в слайды за секунды', start: 'Начать творить',
     topicLabel: 'Тема презентации', countLabel: 'Количество слайдов (макс. 20)', themeLabel: 'Тема PowerPoint',
     themeOffice: 'Office — синий на белом', themeFacet: 'Facet — зелёный на светло-сером', themeIon: 'Ion — голубой на тёмно-синем',
     themeIntegral: 'Integral — красный на белом', themeRetrospect: 'Retrospect — коричневый на бежевом', themeSlice: 'Slice — оранжевый на белом',
@@ -404,7 +398,7 @@ const I18N = {
   },
   en: {
     login: 'Sign in', register: 'Register', profile: 'Profile', projects: 'Projects',
-    subtitle: 'Presentation creation service', start: 'Start creating',
+    subtitle: 'Turn thoughts into slides in seconds', start: 'Start creating',
     topicLabel: 'Presentation topic', countLabel: 'Number of slides (max 20)', themeLabel: 'PowerPoint theme',
     themeOffice: 'Office — blue on white', themeFacet: 'Facet — green on light gray', themeIon: 'Ion — cyan on navy',
     themeIntegral: 'Integral — red on white', themeRetrospect: 'Retrospect — brown on beige', themeSlice: 'Slice — orange on white',
@@ -437,7 +431,6 @@ const I18N = {
 function t(key){ return (I18N[currentLang] && I18N[currentLang][key]) || key; }
 
 function applyLang(){
-  // data-i18n
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.getAttribute('data-i18n');
     if (k && I18N[currentLang][k]) el.textContent = I18N[currentLang][k];
@@ -447,24 +440,18 @@ function applyLang(){
     if (k && I18N[currentLang][k]) el.setAttribute('title', I18N[currentLang][k]);
   });
 
-  // Заголовок/подзаголовок модалки авторизации — зависят от режима
   const authMode = document.getElementById('authModal').dataset.mode || 'login';
   document.getElementById('authTitle').textContent = authMode === 'register' ? t('authTitleRegister') : t('authTitleLogin');
   document.getElementById('authSubtitle').textContent = authMode === 'register' ? t('authSubtitleRegister') : t('authSubtitleLogin');
   document.getElementById('authSubmitBtn').textContent = authMode === 'register' ? t('registerBtn') : t('loginBtn');
 
-  // Кнопки языка
   document.getElementById('langRuBtn').classList.toggle('active', currentLang === 'ru');
   document.getElementById('langEnBtn').classList.toggle('active', currentLang === 'en');
 
-  // Пустое состояние слайдов, если нет презентации
   const emptyDiv = document.querySelector('#slides .empty');
   if (emptyDiv) emptyDiv.textContent = t('emptySlides');
 
-  // HTML lang
   document.documentElement.setAttribute('lang', currentLang);
-
-  // Обновить подсказку темы под язык
   updateThemeHint(document.getElementById('theme').value);
 }
 function setLang(lang){
@@ -475,6 +462,16 @@ function setLang(lang){
 
 /* ============ Auth ============ */
 const storage = {
+  async _createProfile(userId, nick) {
+    const { error: pErr } = await sb.from('profiles').insert({ id: userId, display_name: nick, avatar: '' });
+    if (pErr) {
+      if (pErr.code === '23505' || (pErr.message && pErr.message.includes('duplicate key'))) {
+        await sb.from('profiles').update({ display_name: nick }).eq('id', userId);
+      } else {
+        throw new Error('Не удалось создать профиль: ' + pErr.message);
+      }
+    }
+  },
   async signUp(email,password,nick){
     if(!sb) throw new Error('Supabase не инициализирован.');
     const { data: existing } = await sb.from('profiles').select('id').eq('display_name', nick).maybeSingle();
@@ -482,12 +479,13 @@ const storage = {
     const { data, error } = await sb.auth.signUp({ email, password, options:{ data:{ display_name: nick } } });
     if(error) throw new Error(error.message);
     if(!data.user) throw new Error('Регистрация не завершена. Проверьте почту.');
-    if(!data.session){
+    let session = data.session;
+    if(!session){
       const { data: signInData, error: signInErr } = await sb.auth.signInWithPassword({ email, password });
-      if(signInErr || !signInData.session) throw new Error('Аккаунт создан, но вход не выполнен. Подтвердите email или войдите вручную.');
+      if(signInErr || !signInData.session) throw new Error('Аккаунт создан! Чтобы войти, подтвердите ваш email (проверьте почту).');
+      session = signInData.session;
     }
-    const { error: pErr } = await sb.from('profiles').insert({ id:data.user.id, display_name:nick, avatar:'' });
-    if(pErr) throw new Error('Не удалось создать профиль: '+pErr.message);
+    await this._createProfile(data.user.id, nick);
     return { id:data.user.id, email:data.user.email, nick, avatar:'' };
   },
   async signIn(email,password){
@@ -786,10 +784,10 @@ async function wikiSummary(topic,lang){
     const r=await fetch('https://'+lang+'.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(topic)+'&format=json&origin=*&srlimit=1');
     if(!r.ok) return null; const d=await r.json();
     if(!d.query||!d.query.search||!d.query.search.length) return null;
-    const t=d.query.search[0].title;
-    const s=await fetch('https://'+lang+'.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t));
+    const t2=d.query.search[0].title;
+    const s=await fetch('https://'+lang+'.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t2));
     if(!s.ok) return null; const sd=await s.json();
-    return { title:t, extract:sd.extract||'', description:sd.description||'', lang };
+    return { title:t2, extract:sd.extract||'', description:sd.description||'', lang };
   }catch(e){ return null; }
 }
 async function wikiFull(topic,lang){
@@ -797,12 +795,12 @@ async function wikiFull(topic,lang){
     const r=await fetch('https://'+lang+'.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(topic)+'&format=json&origin=*&srlimit=1');
     if(!r.ok) return null; const d=await r.json();
     if(!d.query||!d.query.search||!d.query.search.length) return null;
-    const t=d.query.search[0].title;
-    const e=await fetch('https://'+lang+'.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exsectionformat=plain&titles='+encodeURIComponent(t)+'&format=json&origin=*');
+    const t2=d.query.search[0].title;
+    const e=await fetch('https://'+lang+'.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exsectionformat=plain&titles='+encodeURIComponent(t2)+'&format=json&origin=*');
     if(!e.ok) return null; const ed=await e.json();
     const pages=ed.query&&ed.query.pages?Object.values(ed.query.pages):[];
     const p=pages[0]; if(!p||!p.extract) return null;
-    return { title:t, text:p.extract, lang };
+    return { title:t2, text:p.extract, lang };
   }catch(e){ return null; }
 }
 async function searchTopic(topic){
@@ -855,7 +853,7 @@ async function exportPptx(){
     if(s.title) sl.addText(s.title,{x:0.5,y:0.7,w:9,h:1.2,fontSize:28,bold:true,color:th.title});
     sl.addText(s.body.join('\n'),{x:0.5,y:s.title?2.1:0.9,w:9,h:s.title?3.2:4.4,fontSize:16,color:th.text});
   });
-  await pptx.writeFile({fileName:'HIPIND_Presentation.pptx'});
+  await pptx.writeFile({fileName:'Deck_Presentation.pptx'});
 }
 
 /* ============ ПРОФИЛЬ ============ */
@@ -941,7 +939,6 @@ document.getElementById('deleteAccountBtn').addEventListener('click', (ev) => { 
 document.getElementById('cancelDeleteBtn').addEventListener('click', () => { $('confirmDeleteBox').classList.remove('show'); resetDeleteCooldown(); });
 document.getElementById('confirmDeleteBtn').addEventListener('click', () => { if(!isDeleteConfirmReady()) return; doDeleteAccount(); });
 
-/* Кнопки языка */
 document.getElementById('langRuBtn').addEventListener('click', () => setLang('ru'));
 document.getElementById('langEnBtn').addEventListener('click', () => setLang('en'));
 
